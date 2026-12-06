@@ -1,21 +1,15 @@
 # household-release: success
 
-- commit: 988f1882435ba1646f86103ce375a969da56182c
-- ref: round/0.10.0
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47569100199
-- time: 2026-12-05T21:47:29Z
+- commit: cbed164a295e913d383578ceae42d1c69df24633
+- ref: main
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47647127679
+- time: 2026-12-06T12:49:54Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -43,15 +37,20 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -66,6 +65,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
 > Task :app:compileFossReleaseJavaWithJavac
@@ -74,13 +74,13 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:compileFossReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796506192185.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796560428814.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 27s
+BUILD SUCCESSFUL in 3m 16s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,11 +106,11 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_VnHc4gG6.", "removed", null], ["Work phone", "dev_ehpQ8gEq.", "on", null], ["Google sdk_gphone64_x86_64", "dev_gDABdiEr.", "on", null]], "records": {"places": {"dev_ehpQ8gEq.": 1, "dev_gDABdiEr.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:zpnF23NsotZ3NUHTRvSpG-_Mss7xxl0PrKUIWhSnTmbNi3yM1A", "dev_Agx-b_te.", "removed", null], ["s1:taqmQo9xmfHGQz8QSrD5zxyt-AcvpOJB4162LP9rOE_osRGYBxU", "dev_Giw4Sfxg.", "on", null], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_4jIUo6Y3.", "on", null]], "records": {"places": {"dev_4jIUo6Y3.": 2, "dev_Giw4Sfxg.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
-- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list
+- Saved: Navigate up Saved places Search Sort… Home, Tap to set Home Tap to set Work, Tap to set Work Tap to set Lists Hide all ✓ My Places 2 saved places Create a new list
 - Settings › Plenty Connect: opened
 - Settings › Sharing lists: opened
 - Settings › Your data: opened
@@ -118,15 +118,15 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_VnHc4gG6.", "removed", null], ["Work phone", "dev_ehpQ8gEq.", "on", null], ["Google sdk_gphone64_x86_64", "dev_gDABdiEr.", "removed", "dev_ik6ht_AvG5ok"], ["Google sdk_gphone64_x86_64", "dev_ik6ht_Av.", "on", null]], "records": {"places": {"dev_ehpQ8gEq.": 1, "dev_ik6ht_Av.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_VnHc4gG6.", "removed", null], ["Work phone", "dev_ehpQ8gEq.", "on", null], ["Google sdk_gphone64_x86_64", "dev_gDABdiEr.", "removed", "dev_ik6ht_AvG5ok"], ["Google sdk_gphone64_x86_64", "dev_ik6ht_Av.", "on", null]], "records": {"places": {"dev_ehpQ8gEq.": 1, "dev_ik6ht_Av.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["s1:zpnF23NsotZ3NUHTRvSpG-_Mss7xxl0PrKUIWhSnTmbNi3yM1A", "dev_Agx-b_te.", "removed", null], ["s1:taqmQo9xmfHGQz8QSrD5zxyt-AcvpOJB4162LP9rOE_osRGYBxU", "dev_Giw4Sfxg.", "on", null], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_4jIUo6Y3.", "removed", "dev_OB2MCWunQXhL"], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_OB2MCWun.", "on", null]], "records": {"places": {"dev_Giw4Sfxg.": 1, "dev_OB2MCWun.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:zpnF23NsotZ3NUHTRvSpG-_Mss7xxl0PrKUIWhSnTmbNi3yM1A", "dev_Agx-b_te.", "removed", null], ["s1:taqmQo9xmfHGQz8QSrD5zxyt-AcvpOJB4162LP9rOE_osRGYBxU", "dev_Giw4Sfxg.", "on", null], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_4jIUo6Y3.", "removed", "dev_OB2MCWunQXhL"], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_OB2MCWun.", "on", null]], "records": {"places": {"dev_Giw4Sfxg.": 1, "dev_OB2MCWun.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-05 21:39:24.659  6869  7654 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 21:44:03.164  9404 10110 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-06 12:42:08.242  6747  7591 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-06 12:46:33.616  9199  9981 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 0 problems

@@ -17,11 +17,11 @@ None found.
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_VnHc4gG6.", "removed", null], ["Work phone", "dev_ehpQ8gEq.", "on", null], ["Google sdk_gphone64_x86_64", "dev_gDABdiEr.", "on", null]], "records": {"places": {"dev_ehpQ8gEq.": 1, "dev_gDABdiEr.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:zpnF23NsotZ3NUHTRvSpG-_Mss7xxl0PrKUIWhSnTmbNi3yM1A", "dev_Agx-b_te.", "removed", null], ["s1:taqmQo9xmfHGQz8QSrD5zxyt-AcvpOJB4162LP9rOE_osRGYBxU", "dev_Giw4Sfxg.", "on", null], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_4jIUo6Y3.", "on", null]], "records": {"places": {"dev_4jIUo6Y3.": 2, "dev_Giw4Sfxg.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
-- Saved: Navigate up Saved places Search Sort… Home Home Tap to set Work Work Tap to set Lists Hide all ✓ My Places 1 saved place Create a new list
+- Saved: Navigate up Saved places Search Sort… Home, Tap to set Home Tap to set Work, Tap to set Work Tap to set Lists Hide all ✓ My Places 2 saved places Create a new list
 - Settings › Plenty Connect: opened
 - Settings › Sharing lists: opened
 - Settings › Your data: opened
@@ -29,15 +29,15 @@ None found.
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_VnHc4gG6.", "removed", null], ["Work phone", "dev_ehpQ8gEq.", "on", null], ["Google sdk_gphone64_x86_64", "dev_gDABdiEr.", "removed", "dev_ik6ht_AvG5ok"], ["Google sdk_gphone64_x86_64", "dev_ik6ht_Av.", "on", null]], "records": {"places": {"dev_ehpQ8gEq.": 1, "dev_ik6ht_Av.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_VnHc4gG6.", "removed", null], ["Work phone", "dev_ehpQ8gEq.", "on", null], ["Google sdk_gphone64_x86_64", "dev_gDABdiEr.", "removed", "dev_ik6ht_AvG5ok"], ["Google sdk_gphone64_x86_64", "dev_ik6ht_Av.", "on", null]], "records": {"places": {"dev_ehpQ8gEq.": 1, "dev_ik6ht_Av.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["s1:zpnF23NsotZ3NUHTRvSpG-_Mss7xxl0PrKUIWhSnTmbNi3yM1A", "dev_Agx-b_te.", "removed", null], ["s1:taqmQo9xmfHGQz8QSrD5zxyt-AcvpOJB4162LP9rOE_osRGYBxU", "dev_Giw4Sfxg.", "on", null], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_4jIUo6Y3.", "removed", "dev_OB2MCWunQXhL"], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_OB2MCWun.", "on", null]], "records": {"places": {"dev_Giw4Sfxg.": 1, "dev_OB2MCWun.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:zpnF23NsotZ3NUHTRvSpG-_Mss7xxl0PrKUIWhSnTmbNi3yM1A", "dev_Agx-b_te.", "removed", null], ["s1:taqmQo9xmfHGQz8QSrD5zxyt-AcvpOJB4162LP9rOE_osRGYBxU", "dev_Giw4Sfxg.", "on", null], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_4jIUo6Y3.", "removed", "dev_OB2MCWunQXhL"], ["s1:fK3YDh5AHhgS4Djr_JG1ixXczWGhO4gSJNObsxJM4wZN3TAVZHpBobnnFtS9HC86d2FcnAA-", "dev_OB2MCWun.", "on", null]], "records": {"places": {"dev_Giw4Sfxg.": 1, "dev_OB2MCWun.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-05 21:39:24.659  6869  7654 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-05 21:44:03.164  9404 10110 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-06 12:42:08.242  6747  7591 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-06 12:46:33.616  9199  9981 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 # The test household
@@ -46,15 +46,16 @@ None found.
 - Sam: shares a calendar (Sam's footy), a note (Holiday ideas) and a list (Camping gear) with Declan, can edit;
   keeps a diary note and a text to himself (Declan must not see them).
 - The household: Family calendar (with Dinner at Nan's), School terms (a calendar link, from the server),
-  Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
+  Groceries shopping list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): one from the old phone, one from the work phone, and "Sam's voice memo" shared with Declan, view only.
+- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
+  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
 - Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
 - Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
 
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-KOd7dt
+Plenty Connect 0.20.1 on port 8787, data in /tmp/household-MFR5g4
 ```
