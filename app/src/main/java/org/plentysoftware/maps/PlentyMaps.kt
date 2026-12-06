@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Intent
 import androidx.preference.PreferenceManager
 import app.organicmaps.R
+import app.organicmaps.sdk.R as SdkR
 import org.plentysoftware.settings.PlentyPermissions
 import org.plentysoftware.settings.PlentySettingsFile
 import org.plentysoftware.settings.PlentySettingsRules
@@ -80,7 +81,7 @@ object PlentyMaps {
         // the settings CoMaps' code keeps in Android's usual file (Navigation, Voice directions, Map buttons)
         val s = { id: Int -> app.getString(id) }
         PlentySettingsFile.addFile(MAP_SETTINGS, defaults = mapOf(
-            app.getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute) to true,
+            app.getString(SdkR.string.pref_enable_auto_reroute) to true,
             s(R.string.pref_speedlimit) to true,
             s(R.string.pref_tts_street_names) to false,
             s(R.string.pref_tts_speed_cameras) to s(R.string.auto_enum_value),

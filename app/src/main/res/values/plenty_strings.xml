@@ -218,4 +218,16 @@
   <string name="pm_perm_notifications_why">Shows while navigation, a track recording or a map download is going, so you can see it and stop it.</string>
   <string name="pm_server_not_home">Plain http only works for an address on your own network (like a computer at home). Use https for anything else.</string>
   <string name="pm_server_not_found">That address isn\'t on your own network, or it couldn\'t be found from here. Plain http only works at home: use https, or try again on your home Wi-Fi.</string>
+  <plurals name="pm_count_lists">
+    <item quantity="one">%d list</item>
+    <item quantity="other">%d lists</item>
+  </plurals>
+  <plurals name="pm_count_places">
+    <item quantity="one">%d place</item>
+    <item quantity="other">%d places</item>
+  </plurals>
+  <plurals name="pm_count_tracks">
+    <item quantity="one">%d track</item>
+    <item quantity="other">%d tracks</item>
+  </plurals>
 </resources>
