@@ -155,6 +155,22 @@ object PlentyMapsShare {
             return PlentyExport("plenty-maps-places.${file.extension.ifEmpty { "kmz" }}", "application/octet-stream", out)
         }
 
+        /** The line on Saved places' card in "Choose what to export": how many lists, places and tracks. */
+        override fun partLine(context: Context, part: String): String? = try {
+            val (lists, places, tracks) = PlentyEngine.run(context) {
+                val own = BookmarkManager.INSTANCE.categories.filter { !PlentyMapsSync.isMirror(context, it.name) }
+                Triple(own.size, own.sumOf { it.bookmarksCount }, own.sumOf { it.tracksCount })
+            }
+            val r = context.resources
+            listOf(
+                r.getQuantityString(R.plurals.pm_count_lists, lists, lists),
+                r.getQuantityString(R.plurals.pm_count_places, places, places),
+                r.getQuantityString(R.plurals.pm_count_tracks, tracks, tracks),
+            ).joinToString(", ")
+        } catch (_: Exception) {
+            null
+        }
+
         /** A file from Move your data or Import: copied a piece at a time, never read whole into memory. */
         override fun importFile(context: Context, file: File, name: String?): String {
             val head = ByteArray(2)
