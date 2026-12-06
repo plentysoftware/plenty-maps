@@ -87,8 +87,9 @@ object PlentyMaps {
             s(R.string.pref_tts_speed_cameras) to s(R.string.auto_enum_value),
             s(R.string.pref_long_tap_fullscreen) to false,
         )) { PreferenceManager.getDefaultSharedPreferences(it) }
-        // this phone's backup folder (CoMaps' own backups) is never taken from a file
-        PlentySettingsFile.protect(MAP_SETTINGS, "backup_location")
+        // this phone's backup folder (CoMaps' own backups) is this phone's own: never in a settings file, Move or phone
+        // sync, and never taken from one
+        PlentySettingsFile.phoneOnly(MAP_SETTINGS, "backup_location")
         val cameras = setOf(s(R.string.auto_enum_value), s(R.string.always_enum_value), s(R.string.never_enum_value))
         PlentySettingsRules.appTextRules = PlentySettingsRules.appTextRules + mapOf(
             PlentyMapUpdates.KEY to { v: String -> v in setOf(PlentyMapUpdates.OFF, PlentyMapUpdates.WIFI, PlentyMapUpdates.WIFI_CHARGING) },
