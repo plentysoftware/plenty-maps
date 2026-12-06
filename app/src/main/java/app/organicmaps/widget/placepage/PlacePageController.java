@@ -551,7 +551,7 @@ public class PlacePageController
       mAlertDialog.show();
       return;
     }
-    mAlertDialog = new org.plentysoftware.maps.PlentyAlertBuilder(requireContext())
+    mAlertDialog = new org.plentysoftware.ui.PlentyAlertBuilder(requireActivity())
                        .setTitle(requireContext().getString(R.string.delete_track_dialog_title, mMapObject.getTitle()))
                        .setCancelable(true)
                        .setNegativeButton(R.string.cancel, null)

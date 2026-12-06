@@ -31,7 +31,7 @@
   <string name="plenty_restore_adding">Adding saved places from %1$d files…</string>
   <string name="plenty_welcome_restore_title">Start with what you have?</string>
   <string name="plenty_welcome_restore_body">If you\'ve used Plenty Maps or CoMaps before, bring in your downloaded maps and saved places from a backup folder, and you\'re ready straight away. Or start fresh: the world map (about 50 MB) downloads next, then you choose the areas you want.</string>
-  <string name="plenty_welcome_restore_fresh">Download the world map</string>
+  <string name="plenty_welcome_restore_fresh">Start fresh</string>
   <string name="plenty_welcome_restore_yes">Restore from a backup</string>
   <string name="plenty_welcome_maps_title">Maps come from CoMaps</string>
   <string name="plenty_welcome_maps">Maps download from the CoMaps map servers (or your own household server), which sees only which map file is asked for. Searching, directions and navigation work entirely on your phone.</string>
@@ -212,4 +212,10 @@
   <string name="pm_list_notes_hint">Anything to remember about this list</string>
   <string name="pm_list_save_note">Tap ✓ at the top to save.</string>
   <string name="pm_data_export_nothing">Nothing saved yet</string>
+  <!-- 0.20.0 -->
+  <string name="pm_credits_comaps">CoMaps: the map engine and the maps</string>
+  <string name="pm_perm_location_why">Shows where you are on the map, and gives directions and turn-by-turn navigation from there. Worked out on this phone only: it never leaves it unless you share it.</string>
+  <string name="pm_perm_notifications_why">Shows while navigation, a track recording or a map download is going, so you can see it and stop it.</string>
+  <string name="pm_server_not_home">Plain http only works for an address on your own network (like a computer at home). Use https for anything else.</string>
+  <string name="pm_server_not_found">That address isn\'t on your own network, or it couldn\'t be found from here. Plain http only works at home: use https, or try again on your home Wi-Fi.</string>
 </resources>

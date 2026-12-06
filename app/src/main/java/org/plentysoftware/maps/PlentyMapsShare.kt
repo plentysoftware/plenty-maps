@@ -241,6 +241,25 @@ object PlentyMapsShare {
         }.start()
     }
 
+    /**
+     * A copy of a list (or a track) in the recycle bin, before Sync with your other phone deletes it here. From a
+     * background thread (CoMaps makes the file on the main thread). False if no copy could be made.
+     */
+    fun binQuietly(context: Context, id: Long, name: String, track: Boolean): Boolean {
+        val file = try {
+            if (track) prepare(longArrayOf(), KmlFileType.Text, id) else prepare(longArrayOf(id), KmlFileType.Text)
+        } catch (_: Exception) {
+            null
+        } ?: return false
+        if (file.length() >= 8_000_000) return false
+        PlentyBin.put(
+            context, BIN_LIST, name, context.getString(if (track) R.string.plenty_bin_track else R.string.plenty_bin_list),
+            JSONObject().put("ext", file.extension.ifEmpty { "kml" })
+                .put("file", android.util.Base64.encodeToString(file.readBytes(), android.util.Base64.NO_WRAP)).toString(),
+        )
+        return true
+    }
+
     /** Deleting one saved place: a copy goes to the recycle bin. Call before deleting it. */
     @JvmStatic
     fun binPlace(context: Context, bookmarkId: Long) {

@@ -1,6 +1,7 @@
 package org.plentysoftware.maps
 
 import android.app.Activity
+import org.plentysoftware.ui.choose
 import android.content.Context
 import android.content.Intent
 import android.view.View
@@ -65,7 +66,12 @@ object PlentyPlaces {
                 place?.name?.takeIf { it.isNotBlank() && it != title(activity, which) } ?: activity.getString(
                     if (place == null) R.string.plenty_place_tap_to_set else R.string.plenty_place_directions
                 )
-            card.contentDescription = title(activity, which)
+            // read as one: "Home, Tap for directions", and holding it (changing it) is offered to screen readers too
+            card.contentDescription = title(activity, which) + ", " + card.findViewById<TextView>(R.id.plenty_place_subtitle).text
+            androidx.core.view.ViewCompat.replaceAccessibilityAction(
+                card, androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
+                activity.getString(R.string.plenty_place_set, title(activity, which)), null,
+            )
             card.setOnClickListener {
                 val p = get(activity, which)
                 if (p == null) choose(activity, which) { bind(activity, root) } else directions(activity, p, title(activity, which))
@@ -91,35 +97,28 @@ object PlentyPlaces {
     /** Sets (or changes, or clears) Home or Work: where you are, where the map is, or one of your saved places. */
     fun choose(activity: Activity, which: String, done: () -> Unit) {
         val name = title(activity, which)
-        val options = arrayListOf(
-            activity.getString(R.string.plenty_place_here),
-            activity.getString(R.string.plenty_place_map_centre),
-            activity.getString(R.string.plenty_place_saved),
-        )
-        val isSet = get(activity, which) != null
-        if (isSet) options.add(activity.getString(R.string.plenty_place_clear, name))
-        MapsDialogs.list(activity, activity.getString(R.string.plenty_place_set, name), options) { i ->
-                when (i) {
-                    0 -> {
-                        val me = MwmApplication.from(activity).locationHelper.myPosition
-                        if (me == null) Toast.makeText(activity, R.string.plenty_place_no_location, Toast.LENGTH_LONG).show()
-                        else {
-                            set(activity, which, Place(me.lat, me.lon, name))
-                            done()
-                        }
-                    }
-                    1 -> {
-                        val c = Framework.nativeGetScreenRectCenter()
-                        set(activity, which, Place(c[0], c[1], name))
-                        done()
-                    }
-                    2 -> pickSaved(activity, which, done)
-                    else -> {
-                        set(activity, which, null)
-                        done()
-                    }
+        val choices = arrayListOf(
+            org.plentysoftware.ui.PlentyChoice(activity.getString(R.string.plenty_place_here)) {
+                val me = MwmApplication.from(activity).locationHelper.myPosition
+                if (me == null) Toast.makeText(activity, R.string.plenty_place_no_location, Toast.LENGTH_LONG).show()
+                else {
+                    set(activity, which, Place(me.lat, me.lon, name))
+                    done()
                 }
-        }
+            },
+            org.plentysoftware.ui.PlentyChoice(activity.getString(R.string.plenty_place_map_centre)) {
+                val c = Framework.nativeGetScreenRectCenter()
+                set(activity, which, Place(c[0], c[1], name))
+                done()
+            },
+            org.plentysoftware.ui.PlentyChoice(activity.getString(R.string.plenty_place_saved)) { pickSaved(activity, which, done) },
+        )
+        // clearing it: red, like every other "take away" in a Plenty picker
+        if (get(activity, which) != null) choices.add(org.plentysoftware.ui.PlentyChoice(activity.getString(R.string.plenty_place_clear, name), danger = true) {
+            set(activity, which, null)
+            done()
+        })
+        org.plentysoftware.ui.PlentyDialogs.choose(activity, activity.getString(R.string.plenty_place_set, name), null, choices)
     }
 
     private fun pickSaved(activity: Activity, which: String, done: () -> Unit) {

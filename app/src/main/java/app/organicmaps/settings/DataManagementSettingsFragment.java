@@ -36,7 +36,7 @@ public class DataManagementSettingsFragment extends BaseXmlSettingsFragment
     pref.setOnPreferenceClickListener(preference -> {
       if (app.organicmaps.sdk.downloader.MapManager.nativeIsDownloading())
       {
-        new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
+        new org.plentysoftware.ui.PlentyAlertBuilder(requireActivity())
             .setTitle(R.string.downloading_is_active)
             .setMessage(R.string.cant_change_this_setting)
             .setPositiveButton(R.string.ok, null)

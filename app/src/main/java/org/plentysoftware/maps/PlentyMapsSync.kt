@@ -49,6 +49,9 @@ object PlentyMapsSync {
     private const val SHARES = "list_shares"
     private const val LOCAL = "local_lists"
     private const val MIRRORS = "mirrors_v07"
+    /** Your places and lists that your other phone sends (its records on the server), as they were last in step. */
+    private const val OTHERS = "own_others"
+    private const val OTHER_LISTS = "own_other_lists"
     private const val PULL = "maps_places_v07"
     private const val OLD_SUFFIX = " · Household"
     private val running = AtomicBoolean(false)
@@ -56,17 +59,43 @@ object PlentyMapsSync {
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    // ------------------------------------------------------------------ where each list is kept
+    /**
+     * Where each list is kept and who it's shared with: your choices, so they're in their own settings file
+     * ([LISTS_FILE], registered in PlentyMaps.setUp) and go with settings files and Move your data. The sync state
+     * stays in [PREFS] (this phone's own).
+     */
+    const val LISTS_FILE = "plenty_maps_lists"
+    const val SHARES_KEY = SHARES
+    const val LOCAL_KEY = LOCAL
+
+    private fun lists(c: Context): android.content.SharedPreferences {
+        val l = c.getSharedPreferences(LISTS_FILE, Context.MODE_PRIVATE)
+        if (!l.contains(SHARES)) {
+            // before 0.20.0 these were kept with the sync state; 0.6 kept lists shared with the household by name
+            val p = prefs(c)
+            val shares = p.getString(SHARES, null) ?: JSONObject(p.getStringSet(OLD_SHARED, emptySet())!!.associateWith { "household:view" }).toString()
+            l.edit().putString(SHARES, shares).putStringSet(LOCAL, p.getStringSet(LOCAL, emptySet())!!).apply()
+            p.edit().remove(SHARES).remove(LOCAL).remove(OLD_SHARED).apply()
+        }
+        return l
+    }
+
+    /** A list-shares value from a settings file: list name -> a way of sharing the server understands. */
+    fun validShares(v: String): Boolean = try {
+        val o = JSONObject(v)
+        o.length() <= 5000 && o.keys().asSequence().all { k ->
+            val share = o.optString(k)
+            k.length <= 300 && share.length <= 2000 && SHARE_TEXT.matches(share)
+        }
+    } catch (_: Exception) {
+        false
+    }
+
+    private val SHARE_TEXT = Regex("^[A-Za-z0-9:;,=_.-]+$")
 
     private fun shares(c: Context): MutableMap<String, String> {
-        val p = prefs(c)
-        if (!p.contains(SHARES)) {
-            // 0.6: lists shared with the household (view only), by name
-            val old = p.getStringSet(OLD_SHARED, emptySet())!!.associateWith { "household:view" }
-            p.edit().putString(SHARES, JSONObject(old).toString()).remove(OLD_SHARED).apply()
-        }
         val o = try {
-            JSONObject(p.getString(SHARES, "{}")!!)
+            JSONObject(lists(c).getString(SHARES, "{}")!!)
         } catch (_: Exception) {
             JSONObject()
         }
@@ -75,7 +104,7 @@ object PlentyMapsSync {
 
     fun shareOf(c: Context, list: String): String = shares(c)[list] ?: Sharing.PRIVATE
 
-    fun isLocal(c: Context, list: String) = list in prefs(c).getStringSet(LOCAL, emptySet())!!
+    fun isLocal(c: Context, list: String) = list in lists(c).getStringSet(LOCAL, emptySet())!!
 
     fun placeOf(c: Context, list: String): ShareSheet.Place = when {
         isLocal(c, list) -> ShareSheet.Place.DEVICE
@@ -85,10 +114,10 @@ object PlentyMapsSync {
 
     fun set(c: Context, list: String, share: String, place: ShareSheet.Place) {
         val s = shares(c)
-        val l = prefs(c).getStringSet(LOCAL, emptySet())!!.toMutableSet()
+        val l = lists(c).getStringSet(LOCAL, emptySet())!!.toMutableSet()
         if (place == ShareSheet.Place.DEVICE) l.add(list) else l.remove(list)
         if (place == ShareSheet.Place.FAMILY && Sharing.isShared(share)) s[list] = share else s.remove(list)
-        prefs(c).edit().putString(SHARES, JSONObject(s as Map<*, *>).toString()).putStringSet(LOCAL, l).apply()
+        lists(c).edit().putString(SHARES, JSONObject(s as Map<*, *>).toString()).putStringSet(LOCAL, l).apply()
     }
 
     /** How many of your lists are shared (for the settings row). */
@@ -161,14 +190,14 @@ object PlentyMapsSync {
         return out
     }
 
-    private fun idOf(list: String, lat: Double, lon: Double, name: String): String {
+    internal fun idOf(list: String, lat: Double, lon: Double, name: String): String {
         // in the same digits whatever the phone's language (a language that writes 19,3 would give every place a
         // new id, and the server would see each one deleted and added again)
         val key = "$list\n${"%.6f".format(java.util.Locale.ROOT, lat)}\n${"%.6f".format(java.util.Locale.ROOT, lon)}\n$name"
         return MessageDigest.getInstance("SHA-256").digest(key.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
     }
 
-    private fun listIdOf(list: String) = "L" + MessageDigest.getInstance("SHA-256").digest(list.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
+    internal fun listIdOf(list: String) = "L" + MessageDigest.getInstance("SHA-256").digest(list.toByteArray()).take(12).joinToString("") { "%02x".format(it) }
 
     // Lint can't see that onMain and PlentyEngine.run hand the engine's calls to the main thread
     @android.annotation.SuppressLint("ThreadConstraint")
@@ -204,6 +233,7 @@ object PlentyMapsSync {
                         if (back.restored > 0 || back.failed > 0) android.util.Log.i("PlentyMapsSync", "Your own places back: ${back.restored}, couldn't: ${back.failed}")
                         push(app, client)
                         sendMirrorChanges(app, client)
+                        sendOtherChanges(app, client)
                         pull(app, client)
                     }
                     Connect.setLastSync(app, System.currentTimeMillis())
@@ -350,9 +380,16 @@ object PlentyMapsSync {
         val lists = onMain {
             BookmarkManager.INSTANCE.categories.filter { it.name !in mirrorNames && !isLocal(app, it.name) }.map { it.name to readList(it.id) }
         } ?: return
+        // Your other phone's places here are that phone's records: one copy each on the server, never two
+        val others = others(app).values
+        val otherListNames = otherLists(app).values.toSet()
+        fun theirs(list: String, p: Saved) = others.any { it.list == list && it.place.name == p.name && it.place.near(p.lat, p.lon) }
+        val own = lists.map { (list, places) -> list to places.filterNot { theirs(list, it) } }
         val records = LinkedHashMap<String, JsonObject>()
         val shareOf = HashMap<String, String>()
-        for ((list, _) in lists) {
+        for ((list, places) in own) {
+            // a list your other phone made, with nothing of this phone's in it: that phone sends it
+            if (places.isEmpty() && list in otherListNames) continue
             val lid = listIdOf(list)
             records[lid] = buildJsonObject {
                 put("kind", "list")
@@ -360,7 +397,7 @@ object PlentyMapsSync {
             }
             shareOf[lid] = shareOf(app, list)
         }
-        for ((list, places) in lists) for (p in places) {
+        for ((list, places) in own) for (p in places) {
             val id = idOf(p.list, p.lat, p.lon, p.name)
             records[id] = buildJsonObject {
                 put("name", p.name)
@@ -374,6 +411,228 @@ object PlentyMapsSync {
             shareOf[id] = shareOf(app, list)
         }
         ConnectPush(app, client).push(PLACES, records) { shareOf[it] ?: Sharing.PRIVATE }
+    }
+
+    // ------------------------------------------------------------------ your other phones
+
+    /**
+     * One of your places that your other phone sends: its list here, its list's record, and what it was when last in
+     * step. Two phones on one Plenty Connect account show each other's places this way, with one copy of each on
+     * the server: a change made here goes to that phone's record ([sendOtherChanges]), one made there comes here.
+     */
+    class Other(val list: String, val listId: String, val place: Place)
+
+    private fun others(c: Context): MutableMap<String, Other> {
+        val o = try {
+            JSONObject(prefs(c).getString(OTHERS, "{}")!!)
+        } catch (_: Exception) {
+            JSONObject()
+        }
+        val out = LinkedHashMap<String, Other>()
+        for (id in o.keys()) {
+            val p = o.optJSONObject(id) ?: continue
+            out[id] = Other(p.optString("l"), p.optString("li"),
+                Place(p.optString("n"), p.optDouble("a"), p.optDouble("o"), p.optString("d"), p.optInt("c"), p.optLong("r")))
+        }
+        return out
+    }
+
+    private fun saveOthers(c: Context, all: Map<String, Other>) {
+        val o = JSONObject()
+        all.forEach { (id, x) ->
+            val p = x.place
+            o.put(id, JSONObject().put("l", x.list).put("li", x.listId).put("n", p.name).put("a", p.lat).put("o", p.lon).put("d", p.notes).put("c", p.color).put("r", p.rev))
+        }
+        prefs(c).edit().putString(OTHERS, o.toString()).apply()
+    }
+
+    private fun otherLists(c: Context): MutableMap<String, String> {
+        val o = try {
+            JSONObject(prefs(c).getString(OTHER_LISTS, "{}")!!)
+        } catch (_: Exception) {
+            JSONObject()
+        }
+        return o.keys().asSequence().associateWith { o.getString(it) }.toMutableMap()
+    }
+
+    private fun saveOtherLists(c: Context, all: Map<String, String>) {
+        prefs(c).edit().putString(OTHER_LISTS, JSONObject(all as Map<*, *>).toString()).apply()
+    }
+
+    /** A record one of your Plenty Maps sent: its device's first 12 letters, a dot, then its own id. */
+    internal fun isDeviceRecord(id: String) = id.length > 13 && id[12] == '.' && !id.startsWith("pl_")
+
+    /** Your other phone's places, changed or deleted here: to its records on the server (the last change wins). */
+    private fun sendOtherChanges(app: Context, client: ConnectClient) {
+        val all = others(app)
+        val lists = otherLists(app)
+        if (all.isEmpty() && lists.isEmpty()) return
+        val names = all.values.map { it.list }.toSet() + lists.values
+        val now = onMain {
+            val bm = BookmarkManager.INSTANCE
+            names.associateWith { n -> bm.categories.firstOrNull { it.name == n }?.let { readList(it.id) } }
+        } ?: return
+        val changes = ArrayList<JsonObject>()
+        val what = ArrayList<Pair<String, Place?>>() // which record, what it is now (null: deleted)
+        for ((list, entries) in all.entries.groupBy { it.value.list }) {
+            // the whole list deleted here: its places too
+            val left = now[list]?.toMutableList() ?: mutableListOf()
+            for ((sid, o) in entries) {
+                val was = o.place
+                val match = left.firstOrNull { was.near(it.lat, it.lon) && it.name == was.name } ?: left.firstOrNull { was.near(it.lat, it.lon) }
+                if (match == null) {
+                    changes.add(buildJsonObject { put("c", PLACES); put("id", sid); put("base", was.rev); put("deleted", true) })
+                    what.add(sid to null)
+                    continue
+                }
+                left.remove(match)
+                val p = Place(match.name, match.lat, match.lon, match.notes, match.color, was.rev)
+                if (!p.same(was)) {
+                    changes.add(buildJsonObject {
+                        put("c", PLACES)
+                        put("id", sid)
+                        put("base", was.rev)
+                        put("data", buildJsonObject {
+                            put("name", p.name)
+                            put("list", list)
+                            put("listId", o.listId)
+                            put("lat", p.lat)
+                            put("lon", p.lon)
+                            put("notes", p.notes)
+                            put("color", p.color)
+                        })
+                    })
+                    what.add(sid to p)
+                }
+            }
+        }
+        // a list your other phone made, deleted here with everything in it
+        val goneLists = lists.filter { (_, name) -> now[name] == null && all.values.none { it.list == name } }.keys
+        for (lid in goneLists) changes.add(buildJsonObject { put("c", PLACES); put("id", lid); put("base", 0); put("deleted", true) })
+        if (changes.isEmpty()) return
+        val results = client.call("POST", "/api/v1/sync", buildJsonObject {
+            put("lastWins", true)
+            put("changes", JsonArray(changes))
+        }).jsonObject["results"]?.jsonArray ?: return
+        var refused = false
+        results.forEachIndexed { i, e ->
+            val r = e.jsonObject
+            val ok = r["ok"]?.jsonPrimitive?.booleanOrNull == true
+            if (i >= what.size) {
+                if (ok) goneLists.elementAtOrNull(i - what.size)?.let { lists.remove(it) }
+                return@forEachIndexed
+            }
+            val (sid, p) = what[i]
+            if (!ok) {
+                refused = true
+                return@forEachIndexed
+            }
+            val rev = r["rev"]?.jsonPrimitive?.longOrNull ?: 0
+            val o = all[sid] ?: return@forEachIndexed
+            if (p == null) all.remove(sid) else all[sid] = Other(o.list, o.listId, Place(p.name, p.lat, p.lon, p.notes, p.color, rev))
+        }
+        saveOthers(app, all)
+        saveOtherLists(app, lists)
+        // turned down (that phone's record moved on): the server's copy is put back
+        if (refused) ConnectPull(app, client, PULL).reset()
+    }
+
+    /**
+     * Your other phones' lists and places, from a page of the pull (main thread): new and changed ones first, then
+     * deleted ones (so a place renamed there, which comes as a new record and a deleted one, isn't put in the
+     * recycle bin here). A place that's here already is the same place: whichever phone sent it first keeps sending
+     * it (the smaller record id when both did), so the server has one copy.
+     */
+    private fun fromOtherPhones(app: Context, client: ConnectClient, prefix: String, batch: List<ConnectPull.Change>, mirrorNames: Set<String>) {
+        if (batch.isEmpty()) return
+        val bm = BookmarkManager.INSTANCE
+        val others = others(app)
+        val lists = otherLists(app)
+        val sent = ConnectPush.sentIds(app, PLACES)
+        fun catOf(name: String) = bm.categories.firstOrNull { it.name == name }
+        fun catFor(name: String) = catOf(name)?.id ?: bm.createCategory(name)
+        fun str(d: JsonObject, k: String) = (d[k] as? JsonPrimitive)?.contentOrNull
+        for (ch in batch.filter { !it.deleted && it.data != null }) {
+            val d = ch.data!!
+            if (str(d, "kind") == "list") {
+                val name = str(d, "name")?.trim()?.take(80)?.takeIf { it.isNotEmpty() && it !in mirrorNames } ?: continue
+                lists[ch.id] = name
+                catFor(name)
+                continue
+            }
+            if (str(d, "kind") != null) continue
+            val lat = (d["lat"] as? JsonPrimitive)?.doubleOrNull ?: continue
+            val lon = (d["lon"] as? JsonPrimitive)?.doubleOrNull ?: continue
+            if (lat !in -90.0..90.0 || lon !in -180.0..180.0) continue
+            val listId = str(d, "listId").orEmpty()
+            val listName = str(d, "list")?.trim()?.take(80)?.takeIf { it.isNotEmpty() && it !in mirrorNames }
+                ?: lists[listId]
+                ?: bm.categories.firstOrNull { it.name !in mirrorNames }?.name
+                ?: app.getString(R.string.pm_restored_list)
+            val p = Place(str(d, "name").orEmpty().take(300), lat, lon, (str(d, "notes") ?: str(d, "note")).orEmpty().take(5000), (d["color"] as? JsonPrimitive)?.intOrNull ?: 0, ch.rev)
+            val known = others[ch.id]
+            if (known != null) {
+                if (!(known.list == listName && known.place.same(p))) {
+                    // changed on your other phone: the same here
+                    val at = catOf(known.list)?.let { findAt(it.id, known.place) }
+                    if (at != null && known.list == listName && known.place.near(p.lat, p.lon)) bm.setBookmarkParams(at, p.name, p.color, p.notes)
+                    else {
+                        at?.let { bm.deleteBookmark(it) }
+                        PlentyBookmarks.add(catFor(listName), p.lat, p.lon, p.name, p.color, p.notes)
+                    }
+                }
+                others[ch.id] = Other(listName, listId, p)
+                continue
+            }
+            // new here: the same place already here (in its list, or another of yours) is it
+            val inList = catOf(listName)?.let { c -> findAt(c.id, p, sameName = true)?.let { c to it } }
+            val here = inList ?: bm.categories.filter { it.name !in mirrorNames }.firstNotNullOfOrNull { c -> findAt(c.id, p, sameName = true)?.let { c to it } }
+            if (here != null) {
+                val (cat, bid) = here
+                val info = bm.getBookmarkInfo(bid)
+                val mine = info?.let { prefix + idOf(cat.name, it.lat, it.lon, it.name) }
+                // this phone sent it first: it keeps sending it, and the other phone stops sending its copy
+                if (mine != null && mine in sent && mine < ch.id) continue
+                others[ch.id] = Other(cat.name, listId, p)
+                continue
+            }
+            if (PlentyBookmarks.add(catFor(listName), p.lat, p.lon, p.name, p.color, p.notes) != null) others[ch.id] = Other(listName, listId, p)
+        }
+        for (ch in batch.filter { it.deleted || it.data == null }) {
+            lists.remove(ch.id)?.let { name ->
+                // a list deleted on your other phone: gone here too once nothing's left in it
+                val cat = catOf(name)
+                if (cat != null && cat.bookmarksCount == 0 && cat.tracksCount == 0 && others.values.none { it.list == name } && name !in lists.values) bm.deleteCategory(cat.id)
+                continue
+            }
+            val known = others.remove(ch.id) ?: continue
+            // still sent by another of your phones (a reinstall moves its records to its new name): it stays
+            if (others.values.any { it.list == known.list && it.place.name == known.place.name && it.place.near(known.place.lat, known.place.lon) }) continue
+            val cat = catOf(known.list) ?: continue
+            val at = findAt(cat.id, known.place) ?: continue
+            // deleted on your other phone: the recycle bin here too, unless it was only renamed (a place is still there)
+            val renamed = (0 until cat.bookmarksCount).map { bm.getBookmarkIdByPosition(cat.id, it) }
+                .any { it != at && bm.getBookmarkInfo(it)?.let { i -> known.place.near(i.lat, i.lon) } == true }
+            if (!renamed) PlentyMapsShare.binPlace(app, at)
+            bm.deleteBookmark(at)
+        }
+        saveOthers(app, others)
+        saveOtherLists(app, lists)
+    }
+
+    /** The place in a list that's [p] (at its spot, by name first), or null. Main thread. */
+    private fun findAt(catId: Long, p: Place, sameName: Boolean = false): Long? {
+        val bm = BookmarkManager.INSTANCE
+        val cat = bm.getCategoryById(catId) ?: return null
+        var fallback: Long? = null
+        for (pos in 0 until cat.bookmarksCount) {
+            val id = bm.getBookmarkIdByPosition(cat.id, pos)
+            val info = bm.getBookmarkInfo(id) ?: continue
+            if (!p.near(info.lat, info.lon)) continue
+            if (info.name == p.name) return id
+            if (fallback == null) fallback = id
+        }
+        return if (sameName) null else fallback
     }
 
     /** Places added, changed or deleted here in lists shared with you that you can edit: up to the server. */
@@ -462,18 +721,28 @@ object PlentyMapsSync {
             onMain {
                 val bm = BookmarkManager.INSTANCE
                 fun catFor(name: String) = bm.categories.firstOrNull { it.name == name }?.id ?: bm.createCategory(name)
+                // your other phones' lists and places, taken after the rest of the page
+                val fromOther = ArrayList<ConnectPull.Change>()
                 for (ch in changes) {
                     val d: JsonObject? = ch.data
                     val kind = d?.get("kind")?.jsonPrimitive?.contentOrNull
                     if (ch.owner == me) {
-                        // yours: a change someone you shared with made (yours from this phone are already here)
+                        // yours: a change someone you shared with (or your other phone) made; yours from this phone
+                        // are already here
+                        if (ch.id.startsWith(prefix)) {
+                            theirChangeToYours(app, ch, prefix)
+                            continue
+                        }
+                        // sent by your other phone (or an old install ConnectRestore didn't take): shown here too
+                        if (isDeviceRecord(ch.id)) {
+                            fromOther.add(ch)
+                            continue
+                        }
                         if (kind == "list") continue
-                        if (ch.id.startsWith(prefix)) theirChangeToYours(ch, prefix)
-                        else if (!ch.deleted && d != null) {
+                        if (!ch.deleted && d != null) {
                             val lid = d["listId"]?.jsonPrimitive?.contentOrNull ?: continue
-                            // Your other phone's places (one still on the server) stay that phone's: taking them here
-                            // would take them off it (the adopt below). An old install's or old phone's were moved onto
-                            // this install's name by ConnectRestore before this pull, so they aren't skipped here.
+                            // added by someone you shared a list with: in a list of this phone's, it becomes this
+                            // phone's (the adopt below); in your other phone's list, that phone takes it
                             if (!lid.startsWith(prefix)) continue
                             val list = d["list"]?.jsonPrimitive?.contentOrNull ?: continue
                             if (addPlace(catFor(list), d)) adopt.add(buildJsonObject { put("c", PLACES); put("id", ch.id); put("base", ch.rev); put("deleted", true) })
@@ -517,6 +786,7 @@ object PlentyMapsSync {
                     if (!addPlace(catFor(m.name), d)) continue
                     m.places[ch.id] = Place(name, lat, lon, notes, color, ch.rev)
                 }
+                fromOtherPhones(app, client, prefix, fromOther, all.values.map { it.name }.toSet())
             }
             saveMirrors(app, all)
         }
@@ -559,17 +829,32 @@ object PlentyMapsSync {
         fallback?.let { bm.deleteBookmark(it) }
     }
 
-    /** One of your places, changed or deleted by someone you shared its list with: the same here. */
-    private fun theirChangeToYours(ch: ConnectPull.Change, prefix: String) {
+    /**
+     * One of your places, changed or deleted by someone you shared its list with or by your other phone: the same
+     * here. A deleted place goes to the recycle bin; a list of yours deleted on your other phone goes once it's empty.
+     */
+    private fun theirChangeToYours(app: Context, ch: ConnectPull.Change, prefix: String) {
         val bm = BookmarkManager.INSTANCE
         val local = ch.id.removePrefix(prefix)
+        val d = ch.data
+        if (d?.get("kind")?.jsonPrimitive?.contentOrNull == "list") return
+        if ((ch.deleted || d == null) && local.startsWith("L")) {
+            bm.categories.firstOrNull { listIdOf(it.name) == local }?.let { cat ->
+                if (cat.bookmarksCount == 0 && cat.tracksCount == 0) bm.deleteCategory(cat.id)
+            }
+            return
+        }
+        // what this phone stopped sending itself (a list now kept on this phone only, or a place your other phone
+        // sends): not deleted here
+        val others = if (ch.deleted || d == null) others(app).values else emptyList()
         for (cat in bm.categories) {
             for (pos in 0 until cat.bookmarksCount) {
                 val id = bm.getBookmarkIdByPosition(cat.id, pos)
                 val info = bm.getBookmarkInfo(id) ?: continue
                 if (idOf(cat.name, info.lat, info.lon, info.name) != local) continue
-                val d = ch.data
                 if (ch.deleted || d == null) {
+                    if (isLocal(app, cat.name) || others.any { it.list == cat.name && it.place.name == info.name && it.place.near(info.lat, info.lon) }) return
+                    PlentyMapsShare.binPlace(app, id)
                     bm.deleteBookmark(id)
                     return
                 }
@@ -602,7 +887,8 @@ object PlentyMapsSync {
     fun forget(context: Context) {
         val app = context.applicationContext
         val names = mirrors(app).values.map { it.name }.toSet() + prefs(app).getStringSet(FORGET, emptySet())!!
-        prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
+        prefs(app).edit().remove(MIRRORS).remove(OTHERS).remove(OTHER_LISTS).putStringSet(FORGET, names).commit()
+        lists(app).edit().putString(SHARES, "{}").apply()
         ConnectPull(app, Connect.client(app), PULL).reset()
         forgetPending(app)
     }

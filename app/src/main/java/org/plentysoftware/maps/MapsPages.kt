@@ -60,7 +60,6 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
         OFFLINE -> offline()
         BATTERY -> battery()
         MORE -> more()
-        TINKER -> tinker()
         AVOID -> avoid()
         STORAGE -> storage()
         else -> null
@@ -291,32 +290,34 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
         )
     )
 
-    private fun tinker() = SettingsPage(
-        TINKER, s(R.string.pm_settings_tinker), CR.drawable.plenty_ic_key, s(R.string.pm_settings_tinker_info), listOf(
-            SettingsSection(s(R.string.pm_tinker_maps), listOf(
-                SettingsRow.Action(s(R.string.download_resources_custom_url_title), s(R.string.pm_tinker_server_info), value = {
-                    customServer().ifEmpty { s(R.string.pm_tinker_server_default) }
-                }) { act -> editServer(act) },
-            )),
-            SettingsSection(s(R.string.pm_tinker_problems), listOf(
-                SettingsRow.Toggle(s(R.string.enable_logging), s(R.string.pm_tinker_logs_info),
-                    get = { try { LogsManager.INSTANCE.isFileLoggingEnabled() } catch (_: Throwable) { false } },
-                    set = { on ->
-                        val ok = try { LogsManager.INSTANCE.setFileLoggingEnabled(on) } catch (_: Throwable) { false }
-                        if (!ok) Toast.makeText(a, R.string.pm_tinker_logs_failed, Toast.LENGTH_LONG).show()
-                        redraw()
-                    }),
-            )),
-            SettingsSection(s(R.string.pm_tinker_links), listOf(
-                SettingsRow.Action(s(R.string.pref_openexternallinks_title), s(R.string.pm_tinker_links_info),
-                    visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }) {
-                    safe {
-                        a.startActivity(Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS)
-                            .setData(android.net.Uri.fromParts("package", a.packageName, null)))
-                    }
-                },
-            )),
-        )
+    /**
+     * The map engine's technical settings, on the shared Advanced page (Settings › Advanced): your own map download
+     * server, a detailed log for a problem report, and which map links open here.
+     */
+    fun advanced(): List<SettingsSection> = listOf(
+        SettingsSection(s(R.string.pm_tinker_maps), listOf(
+            SettingsRow.Action(s(R.string.download_resources_custom_url_title), s(R.string.pm_tinker_server_info), value = {
+                customServer().ifEmpty { s(R.string.pm_tinker_server_default) }
+            }) { act -> editServer(act) },
+        )),
+        SettingsSection(s(R.string.pm_tinker_problems), listOf(
+            SettingsRow.Toggle(s(R.string.enable_logging), s(R.string.pm_tinker_logs_info),
+                get = { try { LogsManager.INSTANCE.isFileLoggingEnabled() } catch (_: Throwable) { false } },
+                set = { on ->
+                    val ok = try { LogsManager.INSTANCE.setFileLoggingEnabled(on) } catch (_: Throwable) { false }
+                    if (!ok) Toast.makeText(a, R.string.pm_tinker_logs_failed, Toast.LENGTH_LONG).show()
+                    redraw()
+                }),
+        )),
+        SettingsSection(s(R.string.pm_tinker_links), listOf(
+            SettingsRow.Action(s(R.string.pref_openexternallinks_title), s(R.string.pm_tinker_links_info),
+                visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }) {
+                safe {
+                    a.startActivity(Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS)
+                        .setData(android.net.Uri.fromParts("package", a.packageName, null)))
+                }
+            },
+        )),
     )
 
     // ------------------------------------------------------------------ Roads to avoid
@@ -483,16 +484,14 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
 
     private fun editServer(act: Activity) {
         MapsDialogs.text(act, s(R.string.download_resources_custom_url_title), s(R.string.download_resources_custom_url_message),
-            customServer(), s(R.string.pm_tinker_server_hint)) { typed ->
-            val url = typed.trim()
-            if (url.isNotEmpty() && !url.startsWith("http://") && !url.startsWith("https://")) {
-                s(R.string.download_resources_custom_url_error_scheme)
-            } else {
-                val normal = Framework.normalizeServerUrl(url)
-                prefs.edit().putString(s(R.string.pref_custom_map_download_url), normal).apply()
-                safe { Framework.applyCustomMapDownloadUrl(a, normal) }
-                redraw()
-                null
+            customServer(), s(R.string.pm_tinker_server_hint), MapsDialogs.URL) { typed, close, wrong ->
+            // https anywhere, plain http only to an address on your own network: looked up away from the main thread
+            PlentyMapServer.check(act, typed) { problem ->
+                if (problem != null) wrong(problem) else {
+                    PlentyMapServer.save(act, typed)
+                    redraw()
+                    close()
+                }
             }
         }
     }
@@ -505,7 +504,6 @@ class MapsPages(private val a: Activity, private val redraw: () -> Unit) {
         const val OFFLINE = "pm_offline"
         const val BATTERY = "pm_battery"
         const val MORE = "pm_more"
-        const val TINKER = "pm_tinker"
         const val AVOID = "pm_avoid"
         const val STORAGE = "pm_storage"
     }

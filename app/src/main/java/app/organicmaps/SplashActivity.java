@@ -134,7 +134,7 @@ public class SplashActivity extends AppCompatActivity
   private void showFatalErrorDialog(@StringRes int titleId, @StringRes int messageId, Exception error)
   {
     mCanceled = true;
-    new org.plentysoftware.maps.PlentyAlertBuilder(this, R.style.MwmTheme_M3_AlertDialog)
+    new org.plentysoftware.ui.PlentyAlertBuilder(this)
         .setTitle(titleId)
         .setMessage(messageId)
         .setPositiveButton(

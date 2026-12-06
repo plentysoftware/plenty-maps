@@ -19,7 +19,8 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = "org.plentysoftware.maps"
+# the debug build has its own app id (PLENTY_MAPS_PKG=org.plentysoftware.maps.debug)
+PKG = os.environ.get("PLENTY_MAPS_PKG", "").strip() or "org.plentysoftware.maps"
 ACT = PKG + "/app.organicmaps.SplashActivity"
 
 # Never tapped by the button check: they'd wipe the test data, or are the system's own buttons.
@@ -193,7 +194,8 @@ def signature(root):
 
 
 # Settings pages whose rows are opened one by one (each row's screen or dialog is photographed).
-DEEP_PAGES = ["Navigation", "Map look", "Offline maps and storage", "Map privacy", "Map engine", "Your data", "About"]
+DEEP_PAGES = ["Navigation", "Map look", "Offline maps and storage", "Map privacy", "Advanced", "Your data", "Other ways to sync",
+              "Notifications", "Permissions", "Format", "About"]
 
 # CoMaps' own screens that Plenty has replaced with its own pages: landing on one from Settings means a row still
 # opens the old look.
