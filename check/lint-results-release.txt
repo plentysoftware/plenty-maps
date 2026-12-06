@@ -1,6 +1,6 @@
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:605: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
-        prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
-                                                                                              ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:890: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs(app).edit().remove(MIRRORS).remove(OTHERS).remove(OTHER_LISTS).putStringSet(FORGET, names).commit()
+                                                                                                         ~~~~~~~~
 
    Explanation for issues of type "ApplySharedPref":
    Consider using apply() instead of commit on shared preferences. Whereas
@@ -71,9 +71,9 @@
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/settings/AdvancedSettingsFragment.java:52: Warning: Field requires API level 31 (current min is 26): android.provider.Settings#ACTION_APP_OPEN_BY_DEFAULT_SETTINGS [InlinedApi]
       final Intent intent = new Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS);
                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:314: Warning: Field requires API level 31 (current min is 26): android.provider.Settings#ACTION_APP_OPEN_BY_DEFAULT_SETTINGS [InlinedApi]
-                        a.startActivity(Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS)
-                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:316: Warning: Field requires API level 31 (current min is 26): android.provider.Settings#ACTION_APP_OPEN_BY_DEFAULT_SETTINGS [InlinedApi]
+                    a.startActivity(Intent(android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS)
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    Explanation for issues of type "InlinedApi":
    This check scans through all the Android API field references in the
@@ -110,10 +110,10 @@
 
    https://developer.android.com/guide/components/processes-and-threads.html#Threads
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:115: Warning: This intent filter has the format of an Android App Link but is missing the autoVerify attribute; add android:autoVerify="true" to ensure your domain will be validated and enable App Link-related Lint warnings. If you do not want clicked URLs to bring the user to your app, remove the android.intent.category.BROWSABLE category, or set android:autoVerify="false" to make it clear this is not intended to be an Android App Link. [AppLinkWarning]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:112: Warning: This intent filter has the format of an Android App Link but is missing the autoVerify attribute; add android:autoVerify="true" to ensure your domain will be validated and enable App Link-related Lint warnings. If you do not want clicked URLs to bring the user to your app, remove the android.intent.category.BROWSABLE category, or set android:autoVerify="false" to make it clear this is not intended to be an Android App Link. [AppLinkWarning]
       <intent-filter>
        ~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:137: Warning: This intent filter has the format of an Android App Link but is missing the autoVerify attribute; add android:autoVerify="true" to ensure your domain will be validated and enable App Link-related Lint warnings. If you do not want clicked URLs to bring the user to your app, remove the android.intent.category.BROWSABLE category, or set android:autoVerify="false" to make it clear this is not intended to be an Android App Link. [AppLinkWarning]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:134: Warning: This intent filter has the format of an Android App Link but is missing the autoVerify attribute; add android:autoVerify="true" to ensure your domain will be validated and enable App Link-related Lint warnings. If you do not want clicked URLs to bring the user to your app, remove the android.intent.category.BROWSABLE category, or set android:autoVerify="false" to make it clear this is not intended to be an Android App Link. [AppLinkWarning]
       <intent-filter>
        ~~~~~~~~~~~~~
 
@@ -246,31 +246,31 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    This check warns if a switch statement does not explicitly include all the
    values declared by the typedef @IntDef declaration.
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:100: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:97: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
       android:screenOrientation="fullUser"
       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:362: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:359: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"/>
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:380: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
-        android:screenOrientation="fullUser"
-        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:413: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:377: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:422: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:430: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:431: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:453: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:441: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:461: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:459: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:468: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:467: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+        android:screenOrientation="fullUser"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:474: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
         android:screenOrientation="fullUser"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -344,40 +344,40 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 
    https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ast (Asturian; Bable; Leonese; Asturleonese) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language ast (Asturian; Bable; Leonese; Asturleonese) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language brh is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language brh is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language cy (Welsh) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language cy (Welsh) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language eo (Esperanto) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language eo (Esperanto) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ga (Irish) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language ga (Irish) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language hr (Croatian) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language hr (Croatian) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ia (Interlingua) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language ia (Interlingua) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language kab (Kabyle) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language kab (Kabyle) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language kn (Kannada) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language kn (Kannada) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language lo (Lao) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language lo (Lao) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language ml (Malayalam) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language ml (Malayalam) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:87: Warning: The language sq (Albanian) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/AndroidManifest.xml:84: Warning: The language sq (Albanian) is present in this project, but not declared in the localeConfig resource [UnusedTranslation]
       android:localeConfig="@xml/locales_config"
                             ~~~~~~~~~~~~~~~~~~~
 
@@ -562,10 +562,10 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/help/FaqFragment.java:76: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:103: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:102: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
                     s(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && Utils.isAndroidAutoSupported(a)) R.string.on else R.string.off)
                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:104: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:103: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
                 }, visible = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.O }) {
                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/app/organicmaps/routing/NavigationService.java:133: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
@@ -1707,52 +1707,70 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 
    https://developer.android.com/guide/practices/screens_support.html
 
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:80: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:79: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                         prefs.edit().putBoolean(a.getString(app.organicmaps.sdk.R.string.pref_enable_auto_reroute), on).apply()
                         ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:95: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:94: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     set = { on -> prefs.edit().putBoolean(s(R.string.pref_speedlimit), on).apply() }),
                                   ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:143: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:142: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             set = { v -> prefs.edit().putBoolean(s(R.string.pref_tts_street_names), v).apply(); safe { Config.TTS.setAnnounceStreets(v) } },
                          ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:163: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:162: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                 prefs.edit().putString(s(R.string.pref_tts_speed_cameras), v).apply()
                 ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:227: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:226: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     set = { on -> prefs.edit().putBoolean(s(R.string.pref_long_tap_fullscreen), on).apply() }),
                                   ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/MapsPages.kt:492: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-                prefs.edit().putString(s(R.string.pref_custom_map_download_url), normal).apply()
-                ~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapServer.kt:53: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putString(context.getString(R.string.pref_custom_map_download_url), normal).apply()
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapServer.kt:71: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            if (url.isNotEmpty() && !PlentyNet.safeToUse(url)) prefs.edit().putString(key, "").apply()
+                                                               ~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:29: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
     fun setMode(c: Context, v: String) = prefs(c).edit().putString(KEY, v).apply()
                                          ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:41: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapUpdates.kt:43: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             prefs(activity).edit().putLong(LAST, now).apply()
             ~~~~~~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:36: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-                    p.edit().putBoolean("dark_follows_phone", true).apply()
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:57: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    p.edit().putBoolean(DARK_FOLLOWS, true).apply()
                     ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:66: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-            p.edit().putString(SHARES, JSONObject(old).toString()).remove(OLD_SHARED).apply()
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:77: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if (old.contains("dark_follows_phone")) old.edit().putBoolean(DARK_FOLLOWS, old.getBoolean("dark_follows_phone", false)).remove("dark_follows_phone").apply()
+                                                ~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsPhoneSync.kt:383: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    private fun putPending(c: Context, id: String, data: JsonObject) = pendingPrefs(c).edit().putString(id, data.toString()).apply()
+                                                                       ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsPhoneSync.kt:388: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        p.edit().remove(id).apply()
+        ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:78: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            p.edit().remove(SHARES).remove(LOCAL).remove(OLD_SHARED).apply()
             ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:91: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-        prefs(c).edit().putString(SHARES, JSONObject(s as Map<*, *>).toString()).putStringSet(LOCAL, l).apply()
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:120: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        lists(c).edit().putString(SHARES, JSONObject(s as Map<*, *>).toString()).putStringSet(LOCAL, l).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:137: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:166: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs(c).edit().putString(MIRRORS, o.toString()).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:328: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:358: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         p.edit().apply { p.all.keys.filter { it.startsWith("rec.") }.forEach { remove(it) } }.putBoolean("migrated_v07", true).apply()
         ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:605: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-        prefs(app).edit().remove(MIRRORS).putString(SHARES, "{}").putStringSet(FORGET, names).commit()
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:446: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs(c).edit().putString(OTHERS, o.toString()).apply()
+        ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:459: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs(c).edit().putString(OTHER_LISTS, JSONObject(all as Map<*, *>).toString()).apply()
+        ~~~~~~~~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:891: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        lists(app).edit().putString(SHARES, "{}").apply()
         ~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:619: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:905: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         if (gone == true) prefs(app).edit().remove(FORGET).apply()
                           ~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyPlaces.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyPlaces.kt:52: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         else prefs(c).edit().putString(which, place.encode()).apply()
              ~~~~~~~~~~~~~~~
 
@@ -1961,4 +1979,4 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    the left bitmask. Therefore, you can use gravity="start" rather than
    gravity="left|start".)
 
-1 error, 488 warnings
+1 error, 494 warnings
