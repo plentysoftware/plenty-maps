@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+- Couldn't get back to the map (see the activity stacks)
 
 
 - device: sdk_gphone64_x86_64, Android 14
@@ -38,63 +38,59 @@ Waiting for the world map…
 
 ## Inside Settings pages
 - Navigation
-  - Roads to avoid, None
-  - Voice instructions, On
-  - Android Auto, Off (opens com.android.chrome)
+  - Roads to avoid, None (opens com.google.android.apps.nexuslauncher)
+  - Voice instructions, On (opens com.google.android.apps.nexuslauncher)
+  - Android Auto, Off (opens com.google.android.apps.nexuslauncher)
 - Map look
-  - Dark map, Follow phone
-  - Font size for map labels, Normal
-  - Map language, Auto
-  - Alternative map languages, Prefer and only use where native
+  - Dark map, Follow phone (opens com.google.android.apps.nexuslauncher)
+  - Font size for map labels, Normal (opens com.google.android.apps.nexuslauncher)
+  - Map language, Auto (opens com.google.android.apps.nexuslauncher)
+  - Alternative map languages, Prefer and only use where native (opens com.google.android.apps.nexuslauncher)
 - Offline maps and storage
-  - Update maps by themselves, Off
-  - Mobile internet, Always ask
-  - Save maps to, Internal shared storage
+  - Update maps by themselves, Off (opens com.google.android.apps.nexuslauncher)
+  - Mobile internet, Always ask (opens com.google.android.apps.nexuslauncher)
+  - Save maps to, Internal shared storage (opens com.google.android.apps.nexuslauncher)
 - Map privacy
 - Advanced
-  - Custom map server, CoMaps
-  - Automatically open third-party links (opens com.android.settings)
+  - Custom map server, CoMaps (opens com.google.android.apps.nexuslauncher)
+  - Automatically open third-party links (opens com.google.android.apps.nexuslauncher)
 - Your data
-  - Choose what to export
-  - Choose what to import (opens com.google.android.documentsui)
-  - Move to a new phone
-  - Import saved places
-  - Export all saved places
-  - Restore from a backup
-  - Your lists and tracks
-  - What's stored
+  - Choose what to export (opens com.google.android.apps.nexuslauncher)
+  - Choose what to import (opens com.google.android.apps.nexuslauncher)
+  - Move to a new phone (opens com.google.android.apps.nexuslauncher)
+  - Import saved places (opens com.google.android.apps.nexuslauncher)
+  - Export all saved places (opens com.google.android.apps.nexuslauncher)
+  - What's stored (opens com.google.android.apps.nexuslauncher)
 - Other ways to sync
-  - Sync with your other phone, Off
-  - Sync through a folder, Off
+  - Sync with your other phone, Off (opens com.google.android.apps.nexuslauncher)
+  - Sync through a folder, Off (opens com.google.android.apps.nexuslauncher)
 - Notifications
-  - Notification settings (opens com.android.settings)
+  - Notification settings (opens com.google.android.apps.nexuslauncher)
 - Permissions
-  - Notifications, Allowed (opens com.android.settings)
-  - Camera, Allowed (opens com.android.settings)
-  - Location, Allowed (opens com.android.settings)
-  - App permissions (opens com.android.settings)
+  - Notifications, Allowed (opens com.google.android.apps.nexuslauncher)
+  - Camera, Allowed (opens com.google.android.apps.nexuslauncher)
+  - Location, Allowed (opens com.google.android.apps.nexuslauncher)
+  - App permissions (opens com.google.android.apps.nexuslauncher)
 - Format
-  - Units, Metric
-  - Temperature, Region default: Fahrenheit (°F)
-  - Currency, Region default: US Dollar (USD)
-  - Date format, Region default: 12/06/2026
-  - Time format, Region default: 12-hour
-  - First day of the week, Region default: Sunday
+  - Units, Metric (opens com.google.android.apps.nexuslauncher)
+  - Temperature, Region default: Fahrenheit (°F) (opens com.google.android.apps.nexuslauncher)
+  - Currency, Region default: US Dollar (USD) (opens com.google.android.apps.nexuslauncher)
+  - Date format, Region default: 12/06/2026 (opens com.google.android.apps.nexuslauncher)
+  - Time format, Region default: 12-hour (opens com.google.android.apps.nexuslauncher)
+  - First day of the week, Region default: Sunday (opens com.google.android.apps.nexuslauncher)
 - About
-  - Privacy policy (opens com.android.chrome)
-  - About CoMaps
-  - Version, 0.20.0 (3000)
-  - About Version
-  - Made by, Plenty Software (opens com.android.chrome)
-  - Licence, GPL-3.0 (opens com.android.chrome)
-  - About Licence
-  - Source code (opens com.android.chrome)
-  - What's new (opens com.android.chrome)
-  - Fossify
-  - About Fossify
-  - CoMaps: the map engine and the maps (opens com.android.chrome)
-  - Organic Maps, where CoMaps began (opens com.android.chrome)
-  - © OpenStreetMap contributors (opens com.android.chrome)
+  - Privacy policy (opens com.google.android.apps.nexuslauncher)
+  - About CoMaps (opens com.google.android.apps.nexuslauncher)
+  - Version, 0.20.0 (3000) (opens com.google.android.apps.nexuslauncher)
+  - About Version (opens com.google.android.apps.nexuslauncher)
+  - Made by, Plenty Software (opens com.google.android.apps.nexuslauncher)
+  - Licence, GPL-3.0 (opens com.google.android.apps.nexuslauncher)
+  - About Licence (opens com.google.android.apps.nexuslauncher)
+  - Source code (opens com.google.android.apps.nexuslauncher)
+  - What's new (opens com.google.android.apps.nexuslauncher)
+  - Fossify (opens com.google.android.apps.nexuslauncher)
+  - About Fossify (opens com.google.android.apps.nexuslauncher)
+  - CoMaps: the map engine and the maps (opens com.google.android.apps.nexuslauncher)
 
 ## More screens (light)
 - search: History, Contacts and the categories under it
@@ -134,149 +130,164 @@ None.
 
 ## Couldn't get back to the map (activity stacks)
 ```
+    topResumedActivity=ActivityRecord{7311bb4 u0 org.plentysoftware.maps/.MapsSettingsActivity t10}
+
+--
+    topResumedActivity=ActivityRecord{a0cb313 u0 org.plentysoftware.maps/app.organicmaps.MwmActivity t11}
+
+--
+    topResumedActivity=ActivityRecord{1078987 u0 org.plentysoftware.maps/.MapsSettingsActivity t12}
+
+--
+    topResumedActivity=ActivityRecord{81299c2 u0 org.plentysoftware.maps/app.organicmaps.MwmActivity t13}
+
+--
+    topResumedActivity=ActivityRecord{2b253f9 u0 org.plentysoftware.maps/.MapsSettingsActivity t14}
+
+--
 ```
 ## Activity manager (Plenty Maps)
 ```
-from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:09:20.532   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.downloader.DownloaderActivity for user 0: +695ms
-12-06 07:09:53.083   518  2473 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:09:53.989   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity for user 0: +880ms
-12-06 07:09:58.130   518  1617 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkListActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:09:58.316   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkListActivity for user 0: +169ms
-12-06 07:10:33.893   518   931 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:10:34.428   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity for user 0: +542ms
-12-06 07:11:11.211   518  2040 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/.MapsSettingsActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:11:11.804   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/.MapsSettingsActivity for user 0: +607ms
-12-06 07:11:19.027   518  2472 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/.MapsSettingsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:11:19.292   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/.MapsSettingsActivity for user 0: +263ms
-12-06 07:11:31.578   518  2472 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.search.SearchActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:11:32.215   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.search.SearchActivity for user 0: +611ms
-12-06 07:11:48.575   518   824 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
-12-06 07:13:08.480   518  2470 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.settings.RoutingOptionsActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:13:08.829   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.settings.RoutingOptionsActivity for user 0: +346ms
-12-06 07:13:29.767   518  1204 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.downloader.DownloaderActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:13:30.257   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.downloader.DownloaderActivity for user 0: +561ms
-12-06 07:14:00.628   518  1785 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:14:01.100   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity for user 0: +476ms
-12-06 07:14:05.678   518  2563 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkListActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:14:05.889   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkListActivity for user 0: +189ms
-12-06 07:14:29.297   518   901 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.search.SearchActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:14:29.857   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.search.SearchActivity for user 0: +569ms
-12-06 07:15:14.143   518  2286 I ActivityTaskManager: Add Task{e1f637 #10 type=standard A=10192:org.plentysoftware.maps} to hidden list because adding Task{17d6aeb #20 type=standard A=10192:org.plentysoftware.maps}
-12-06 07:15:14.144   518  2286 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-06 07:15:15.090   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +966ms
-12-06 07:15:15.235   518   533 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:15:15.493   518  2286 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:15:16.198   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +898ms
-12-06 07:15:36.205   518  1863 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-06 07:15:36.995   518  1863 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:15:37.001   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +834ms
-12-06 07:15:37.089   518  1863 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:15:38.289   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +1s299ms
-12-06 07:16:00.204   518   599 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-06 07:16:01.141   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +973ms
-12-06 07:16:01.145   518  2471 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:16:01.237   518  2471 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:16:02.524   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +1s349ms
-12-06 07:16:43.796   518  2040 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-06 07:16:44.829   518   537 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity for user 0: +1s22ms
+}
+12-06 11:49:15.875   519  2130 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-06 11:49:15.901   519   549 I ActivityManager: Start proc 5271:org.plentysoftware.maps/u0a192 for next-top-activity {org.plentysoftware.maps/app.organicmaps.SplashActivity}
+12-06 11:49:15.991   519   542 W WindowManager: Failed to deliver inset control state change to w=Window{a39b077 u0 org.plentysoftware.maps/app.organicmaps.MwmActivity EXITING}
+12-06 11:49:16.241   519  1778 W WindowManager: Exception thrown during dispatchAppVisibility Window{a39b077 u0 org.plentysoftware.maps/app.organicmaps.MwmActivity EXITING}
+12-06 11:49:16.257   519  1778 W WindowManager: Failed to deliver inset control state change to w=Window{a39b077 u0 org.plentysoftware.maps/app.organicmaps.MwmActivity EXITING}
+12-06 11:49:16.765   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +906ms
+12-06 11:49:17.272   519   938 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:49:17.385   519  1778 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:49:18.628   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +1s356ms
+12-06 11:49:34.224   519  2234 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.search.SearchActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:49:35.145   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.search.SearchActivity for user 0: +933ms
+12-06 11:49:51.452   519  2275 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-06 11:52:40.307   519  1196 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.settings.RoutingOptionsActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:52:40.838   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.settings.RoutingOptionsActivity for user 0: +506ms
+12-06 11:53:02.207   519  2231 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.downloader.DownloaderActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:53:02.880   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.downloader.DownloaderActivity for user 0: +668ms
+12-06 11:53:32.983   519  2234 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:53:34.126   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity for user 0: +1s195ms
+12-06 11:53:37.984   519  2273 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkListActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:53:38.260   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkListActivity for user 0: +263ms
+12-06 11:54:01.604   519   884 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.search.SearchActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:54:02.137   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.search.SearchActivity for user 0: +548ms
+12-06 11:54:46.596   519   533 I ActivityTaskManager: Add Task{f902c46 #146 type=standard A=10192:org.plentysoftware.maps} to hidden list because adding Task{8498c8b #147 type=standard A=10192:org.plentysoftware.maps}
+12-06 11:54:46.597   519   533 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-06 11:54:47.968   519  2269 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:54:48.003   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +1s417ms
+12-06 11:54:48.238   519  2269 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:54:49.404   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +1s169ms
+12-06 11:55:07.879   519   591 I ActivityTaskManager: Add Task{8498c8b #147 type=standard A=10192:org.plentysoftware.maps} to hidden list because adding Task{d6b865d #148 type=standard A=10192:org.plentysoftware.maps}
+12-06 11:55:07.881   519   591 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-06 11:55:08.763   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +919ms
+12-06 11:55:08.765   519  2278 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:55:08.860   519   591 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:55:10.125   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +1s360ms
+12-06 11:55:31.988   519  1758 I ActivityTaskManager: Add Task{d6b865d #148 type=standard A=10192:org.plentysoftware.maps} to hidden list because adding Task{aafa869 #149 type=standard A=10192:org.plentysoftware.maps}
+12-06 11:55:31.991   519  1758 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.plentysoftware.maps/app.organicmaps.SplashActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-06 11:55:32.881   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.SplashActivity for user 0: +897ms
+12-06 11:55:32.887   519  1758 I ActivityTaskManager: START u0 {cmp=org.plentysoftware.maps/app.organicmaps.DownloadResourcesLegacyActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:55:32.993   519  1758 I ActivityTaskManager: START u0 {flg=0x4010000 cmp=org.plentysoftware.maps/app.organicmaps.MwmActivity} with LAUNCH_SINGLE_TASK from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:55:34.251   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.MwmActivity for user 0: +1s362ms
+12-06 11:56:16.585   519  2130 I ActivityTaskManager: START u0 {flg=0x4000000 cmp=org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-06 11:56:17.500   519   538 I ActivityTaskManager: Displayed org.plentysoftware.maps/app.organicmaps.bookmarks.BookmarkCategoriesActivity for user 0: +911ms
 ```
 ## App log (warnings and errors)
 ```
-ack@140571975 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@bb9e08f
-12-06 07:11:48.639  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:11:48.639  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:11:49.819  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@fdab6e8
-12-06 07:11:57.885  5995  5995 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@org.plentysoftware.maps>
-12-06 07:12:56.142  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:12:56.142  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:12:56.524  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:12:56.524  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:14.899  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@71e99b1
-12-06 07:13:18.206  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:18.206  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:24.625  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:24.625  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:24.768  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:24.768  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:29.528  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@da60a72
-12-06 07:13:29.661  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:29.661  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:36.787  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@93d5eb1
-12-06 07:13:43.234  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:43.234  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:43.397  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:43.397  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:13:43.563  5995  5995 W RecyclerView: No adapter attached; skipping layout
-12-06 07:13:43.834  5995  5995 W RecyclerView: No adapter attached; skipping layout
-12-06 07:13:53.831  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3a41815
-12-06 07:13:53.846  5995  5995 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
-12-06 07:13:53.849  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:13:53.849  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:14:11.345  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5ba1642
-12-06 07:14:14.423  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a01dc5
-12-06 07:14:14.795  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@98212d8
-12-06 07:14:15.764  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d3ba166
-12-06 07:14:16.236  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d5be696
-12-06 07:14:29.562  5995  5995 W InputMethodManager: Ignoring showSoftInput() as view=com.google.android.material.textfield.TextInputEditText{43cc732 VFED..CL. .F....I. 0,0-0,0 #7f090432 app:id/query} is not served.
-12-06 07:14:36.853  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@140571975 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@f2f45b8
-12-06 07:14:37.910  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6703ccf
-12-06 07:14:40.876  5995  5995 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@org.plentysoftware.maps>
-12-06 07:14:40.876  5995  5995 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_DEADLINE_MISSED, 132056, 0, CUJ=J<IME_INSETS_ANIMATION::0@0@org.plentysoftware.maps>
-12-06 07:14:42.512  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:14:42.512  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:14:42.688  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:14:42.688  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:14:43.001  5995  5995 W RecyclerView: No adapter attached; skipping layout
-12-06 07:14:43.450  5995  5995 W RecyclerView: No adapter attached; skipping layout
-12-06 07:14:47.159  5995  5995 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@org.plentysoftware.maps>
-12-06 07:14:55.597  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e4c1713
-12-06 07:14:55.625  5995  5995 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
-12-06 07:14:55.625  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:14:55.625  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:15:15.449  5995  5995 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/World.mwm"
-12-06 07:15:15.449  5995  5995 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: World.mwm in scope r
-12-06 07:15:15.479  5995  5995 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/WorldCoasts.mwm"
-12-06 07:15:15.483  5995  5995 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
-12-06 07:15:16.311  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@93f0a73
-12-06 07:15:36.040  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cd9f961
-12-06 07:15:36.643  5995  5995 W onAccuracyChanged: Sensor android.sensor.rotation_vector has changed accuracy to 3
-12-06 07:15:36.684  5995  6030 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
-12-06 07:15:37.060  5995  5995 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/World.mwm"
-12-06 07:15:37.060  5995  5995 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: World.mwm in scope r
-12-06 07:15:37.081  5995  5995 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/WorldCoasts.mwm"
-12-06 07:15:37.081  5995  5995 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
-12-06 07:15:38.282  5995  6040 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MwmActivity]#33) as ready
-12-06 07:15:38.282  5995  6040 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MwmActivity]#34) as ready
-12-06 07:15:38.898  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cd8da4d
-12-06 07:16:00.098  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@af9bb46
-12-06 07:16:00.341  5995  5995 W onAccuracyChanged: Sensor android.sensor.rotation_vector has changed accuracy to 3
-12-06 07:16:00.490  5995  6030 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
-12-06 07:16:01.216  5995  5995 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/World.mwm"
-12-06 07:16:01.216  5995  5995 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: World.mwm in scope r
-12-06 07:16:01.233  5995  5995 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/WorldCoasts.mwm"
-12-06 07:16:01.233  5995  5995 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
-12-06 07:16:02.458  5995  6040 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MwmActivity]#38) as ready
-12-06 07:16:02.459  5995  6040 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MwmActivity]#39) as ready
-12-06 07:16:03.456  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4f0b3c8
-12-06 07:16:11.915  5995  5995 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
-12-06 07:16:11.915  5995  5995 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
-12-06 07:16:11.916  5995  5995 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
-12-06 07:16:23.285  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@92dd20a
-12-06 07:16:23.315  5995  5995 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
-12-06 07:16:27.664  5995  5995 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
-12-06 07:16:27.665  5995  5995 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
-12-06 07:16:27.665  5995  5995 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
-12-06 07:16:39.535  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2d3ac07
-12-06 07:16:39.550  5995  5995 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
-12-06 07:16:51.528  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b96d0a
-12-06 07:16:55.331  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:16:55.331  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:16:55.430  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:16:55.430  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
-12-06 07:17:07.853  5995  5995 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2a4144f
-12-06 07:17:07.893  5995  5995 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
-12-06 07:17:07.898  5995  5995 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
-12-06 07:17:07.898  5995  5995 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+okedCallback="true"' in the application manifest.
+12-06 11:49:53.170  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c98257d
+12-06 11:52:28.311  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:52:28.311  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:52:28.702  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:52:28.702  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:52:46.797  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@397e1da
+12-06 11:52:50.308  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:52:50.308  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:52:57.129  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:52:57.129  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:52:57.620  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:52:57.620  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:53:02.120  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@77a17ef
+12-06 11:53:02.203  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:53:02.203  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:53:09.608  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@f699ec4
+12-06 11:53:15.462  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:53:15.462  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:53:15.881  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:53:15.881  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:53:15.919  5271  5271 W RecyclerView: No adapter attached; skipping layout
+12-06 11:53:16.248  5271  5271 W RecyclerView: No adapter attached; skipping layout
+12-06 11:53:26.051  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@dff9d8c
+12-06 11:53:26.074  5271  5271 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-06 11:53:26.076  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:53:26.076  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:53:43.653  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ff67b6f
+12-06 11:53:44.249  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ea98662
+12-06 11:53:46.712  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3414df7
+12-06 11:53:48.093  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2906cc7
+12-06 11:53:48.787  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b26666a
+12-06 11:54:01.812  5271  5271 W InputMethodManager: Ignoring showSoftInput() as view=com.google.android.material.textfield.TextInputEditText{f2a7299 VFED..CL. .F....I. 0,0-0,0 #7f090432 app:id/query} is not served.
+12-06 11:54:09.325  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@153377912 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@872a7f1
+12-06 11:54:10.777  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d1cc84b
+12-06 11:54:14.793  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:54:14.793  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:54:14.959  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:54:14.959  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:54:15.199  5271  5271 W RecyclerView: No adapter attached; skipping layout
+12-06 11:54:15.516  5271  5271 W RecyclerView: No adapter attached; skipping layout
+12-06 11:54:19.571  5271  5271 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@org.plentysoftware.maps>
+12-06 11:54:28.292  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@aac2c4
+12-06 11:54:28.314  5271  5271 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-06 11:54:28.316  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:54:28.316  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:54:46.574  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5f899bc
+12-06 11:54:47.102  5271  5300 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-06 11:54:47.930  5271  5271 W onAccuracyChanged: Sensor android.sensor.rotation_vector has changed accuracy to 3
+12-06 11:54:48.219  5271  5271 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/World.mwm"
+12-06 11:54:48.219  5271  5271 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: World.mwm in scope r
+12-06 11:54:48.233  5271  5271 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/WorldCoasts.mwm"
+12-06 11:54:48.234  5271  5271 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
+12-06 11:54:49.400  5271  5305 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MwmActivity]#54) as ready
+12-06 11:54:49.402  5271  5305 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MwmActivity]#55) as ready
+12-06 11:54:49.947  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e13f87d
+12-06 11:55:07.827  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@dddbe45
+12-06 11:55:08.133  5271  5300 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-06 11:55:08.758  5271  5271 W onAccuracyChanged: Sensor android.sensor.rotation_vector has changed accuracy to 3
+12-06 11:55:08.841  5271  5271 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/World.mwm"
+12-06 11:55:08.841  5271  5271 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: World.mwm in scope r
+12-06 11:55:08.857  5271  5271 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/WorldCoasts.mwm"
+12-06 11:55:08.857  5271  5271 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
+12-06 11:55:10.122  5271  5305 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MwmActivity]#59) as ready
+12-06 11:55:10.122  5271  5305 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MwmActivity]#60) as ready
+12-06 11:55:10.539  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8dccc18
+12-06 11:55:32.001  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9268e8b
+12-06 11:55:32.227  5271  5271 W onAccuracyChanged: Sensor android.sensor.rotation_vector has changed accuracy to 3
+12-06 11:55:32.357  5271  5300 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-06 11:55:32.971  5271  5271 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/World.mwm"
+12-06 11:55:32.971  5271  5271 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: World.mwm in scope r
+12-06 11:55:32.990  5271  5271 W OMcore  : (main) platform/platform_android.cpp:117 GetReader(): Can't get reader: LocateZipException libs/coding/zip_reader.cpp:55, "Can't locate file inside zip assets/WorldCoasts.mwm"
+12-06 11:55:32.990  5271  5271 W OMcore  : (main) platform/platform_android.cpp:125 GetReader(): Can't get reader for: WorldCoasts.mwm in scope r
+12-06 11:55:34.220  5271  5305 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MwmActivity]#64) as ready
+12-06 11:55:34.221  5271  5305 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MwmActivity]#65) as ready
+12-06 11:55:34.978  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ecdc145
+12-06 11:55:43.328  5271  5271 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
+12-06 11:55:43.329  5271  5271 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
+12-06 11:55:43.329  5271  5271 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
+12-06 11:55:55.647  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2f4f5b6
+12-06 11:55:55.655  5271  5271 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-06 11:56:00.242  5271  5271 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
+12-06 11:56:00.242  5271  5271 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
+12-06 11:56:00.242  5271  5271 W MaterialButton: MaterialButton manages its own background to control elevation, shape, color and states. Consider using backgroundTint, shapeAppearance and other attributes where available. A custom background will ignore these attributes and you should consider handling interaction states such as pressed, focused and disabled
+12-06 11:56:12.110  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d8edf03
+12-06 11:56:12.135  5271  5271 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-06 11:56:24.455  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@724e178
+12-06 11:56:28.347  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:56:28.347  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:56:28.453  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:56:28.453  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-06 11:56:41.360  5271  5271 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2f16faf
+12-06 11:56:41.369  5271  5271 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-06 11:56:41.370  5271  5271 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-06 11:56:41.370  5271  5271 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
 
 ```
