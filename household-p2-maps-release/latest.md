@@ -1,9 +1,9 @@
 # household-p2-maps-release: success
 
-- commit: d81bcee7756791de968e2f0886226e94177ee53b
+- commit: cbed164a295e913d383578ceae42d1c69df24633
 - ref: p2-maps
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47612028292
-- time: 2026-12-06T07:15:23Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47631466568
+- time: 2026-12-06T09:55:21Z
 
 ## Errors
 ```
@@ -61,8 +61,8 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -80,7 +80,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796539890988.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796549965257.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 5s
+BUILD SUCCESSFUL in 3m 16s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,7 +106,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ZAcSj7mm5peb6Vqt-V4ehBMbcWOfc393NQMOcRkK17jEoouJyA", "dev_VsNszTdp.", "removed", null], ["s1:5YIEp5O4Di12xJj0blmCH72CeP5-JYKDruaeTInqENGD14qCXiY", "dev_DJjj0V1e.", "on", null], ["s1:JcSZ3b9rZpoLHz-0nb-VsaTklOEZyWooADEyuBVAVnIblruqwEYChizUD0kr_Eh2a8mx67DM", "dev_LUkFRiZV.", "on", null]], "records": {"places": {"dev_DJjj0V1e.": 1, "dev_LUkFRiZV.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:uuBYb2R4l3iyYCP5Mdv2llZI5cayx_49lVD46KcNv2gYBbjJSw", "dev_TMqRkhTn.", "removed", null], ["s1:U5loXLN9k4rTumxQLGTz3vhUQTGBrjOH_nWeHOq-bBJgXC2wWuw", "dev_kLPdGokz.", "on", null], ["s1:Mo4P9i-L9AXAEB6gRLdR1l9bSS_Lagivw5-0OubXQxLdz7CShnb-PgZ5wzmsVpc8xneHAuDu", "dev_K3v1yn63.", "on", null]], "records": {"places": {"dev_K3v1yn63.": 2, "dev_kLPdGokz.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -118,16 +118,16 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["s1:ZAcSj7mm5peb6Vqt-V4ehBMbcWOfc393NQMOcRkK17jEoouJyA", "dev_VsNszTdp.", "removed", null], ["s1:5YIEp5O4Di12xJj0blmCH72CeP5-JYKDruaeTInqENGD14qCXiY", "dev_DJjj0V1e.", "on", null], ["s1:JcSZ3b9rZpoLHz-0nb-VsaTklOEZyWooADEyuBVAVnIblruqwEYChizUD0kr_Eh2a8mx67DM", "dev_LUkFRiZV.", "removed", "dev_S1uCeJ6_7xMd"], ["s1:JcSZ3b9rZpoLHz-0nb-VsaTklOEZyWooADEyuBVAVnIblruqwEYChizUD0kr_Eh2a8mx67DM", "dev_S1uCeJ6_.", "on", null]], "records": {"places": {"dev_DJjj0V1e.": 1, "dev_S1uCeJ6_.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["s1:ZAcSj7mm5peb6Vqt-V4ehBMbcWOfc393NQMOcRkK17jEoouJyA", "dev_VsNszTdp.", "removed", null], ["s1:5YIEp5O4Di12xJj0blmCH72CeP5-JYKDruaeTInqENGD14qCXiY", "dev_DJjj0V1e.", "on", null], ["s1:JcSZ3b9rZpoLHz-0nb-VsaTklOEZyWooADEyuBVAVnIblruqwEYChizUD0kr_Eh2a8mx67DM", "dev_LUkFRiZV.", "removed", "dev_S1uCeJ6_7xMd"], ["s1:JcSZ3b9rZpoLHz-0nb-VsaTklOEZyWooADEyuBVAVnIblruqwEYChizUD0kr_Eh2a8mx67DM", "dev_S1uCeJ6_.", "on", null]], "records": {"places": {"dev_DJjj0V1e.": 1, "dev_S1uCeJ6_.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["s1:uuBYb2R4l3iyYCP5Mdv2llZI5cayx_49lVD46KcNv2gYBbjJSw", "dev_TMqRkhTn.", "removed", null], ["s1:U5loXLN9k4rTumxQLGTz3vhUQTGBrjOH_nWeHOq-bBJgXC2wWuw", "dev_kLPdGokz.", "on", null], ["s1:Mo4P9i-L9AXAEB6gRLdR1l9bSS_Lagivw5-0OubXQxLdz7CShnb-PgZ5wzmsVpc8xneHAuDu", "dev_K3v1yn63.", "removed", "dev_s2ce1Vv6ncWz"], ["s1:Mo4P9i-L9AXAEB6gRLdR1l9bSS_Lagivw5-0OubXQxLdz7CShnb-PgZ5wzmsVpc8xneHAuDu", "dev_s2ce1Vv6.", "on", null]], "records": {"places": {"dev_kLPdGokz.": 1, "dev_s2ce1Vv6.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:uuBYb2R4l3iyYCP5Mdv2llZI5cayx_49lVD46KcNv2gYBbjJSw", "dev_TMqRkhTn.", "removed", null], ["s1:U5loXLN9k4rTumxQLGTz3vhUQTGBrjOH_nWeHOq-bBJgXC2wWuw", "dev_kLPdGokz.", "on", null], ["s1:Mo4P9i-L9AXAEB6gRLdR1l9bSS_Lagivw5-0OubXQxLdz7CShnb-PgZ5wzmsVpc8xneHAuDu", "dev_K3v1yn63.", "removed", "dev_s2ce1Vv6ncWz"], ["s1:Mo4P9i-L9AXAEB6gRLdR1l9bSS_Lagivw5-0OubXQxLdz7CShnb-PgZ5wzmsVpc8xneHAuDu", "dev_s2ce1Vv6.", "on", null]], "records": {"places": {"dev_kLPdGokz.": 1, "dev_s2ce1Vv6.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-06 06:59:28.613  7037  7811 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-06 07:06:55.551 11216 11931 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-06 09:47:34.559  6676  7431 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-06 09:51:51.961  9163  9868 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
-8 problems
+0 problems
 ```
