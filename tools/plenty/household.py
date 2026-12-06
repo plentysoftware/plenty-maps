@@ -32,7 +32,7 @@ HOUSEHOLD_DIR = os.environ["PLENTY_HOUSEHOLD_DIR"].strip()
 CONNECT_APK = os.environ["PLENTY_CONNECT_APK"].strip()
 TOOLS = os.environ["PLENTY_CHECK_TOOLS"].strip()
 PKG = s.PKG
-CONNECT_PKG = "org.plentysoftware.connect"
+CONNECT_PKG = os.environ.get("PLENTY_CONNECT_PKG", "").strip() or "org.plentysoftware.connect"
 APP_KEY = "maps"
 SHOTS = os.path.join(OUT, "shots")
 os.makedirs(SHOTS, exist_ok=True)
@@ -364,6 +364,10 @@ def main():
     scenarios()
     problems.extend(f"Couldn't get back to the map: {x}" for x in s.PROBLEMS)
     problems.extend(f"Not responding: {a}" for a in s.ANRS)
+    if s.STACKS:
+        note("\n## Where it was when it couldn't get back to the map\n")
+        for st in s.STACKS[:5]:
+            note("```\n" + st.strip() + "\n```")
     note("\n## Plenty's log (sync, restore, the engine)\n")
     note("```")
     note(s.adb("logcat", "-d", "-s", "PlentyMapsSync:*", "PlentyEngine:*", "PlentyConnect:*", "ConnectSync:*", "AndroidRuntime:E", timeout=120)[-12000:])

@@ -196,7 +196,7 @@ jobs:
     name: Screen check (${{ matrix.variant }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200  # the normal phone opens every screen and taps every button: it can pass two hours
     strategy:
       fail-fast: false
       matrix:
@@ -403,8 +403,9 @@ jobs:
         working-directory: .household/plenty-connect/android
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossRelease 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
-          cp "$(ls app/build/outputs/apk/foss/release/*.apk | head -1)" "$GITHUB_WORKSPACE/connect.apk"
+          # the debug Plenty Connect app (org.plentysoftware.connect.debug): a debug app only works with debug apps
+          ./gradlew --no-daemon :app:assembleFossDebug 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
+          cp "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" "$GITHUB_WORKSPACE/connect.apk"
 
       # both apps get the same throwaway key, so they trust each other the way the real ones do
       - name: Sign both with one key
@@ -439,7 +440,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: PLENTY_MAPS_PKG=org.plentysoftware.maps.debug python3 tools/plenty/household.py screens-debug.apk out 2>&1 | tee -a build.log
+          script: PLENTY_MAPS_PKG=org.plentysoftware.maps.debug PLENTY_CONNECT_PKG=org.plentysoftware.connect.debug python3 tools/plenty/household.py screens-debug.apk out 2>&1 | tee -a build.log
 
       - name: Save the screenshots and report
         if: always()
