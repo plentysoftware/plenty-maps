@@ -2,8 +2,7 @@
 
 ## Problems
 
-- first install: first start never asked “Use Plenty Connect?” (the Plenty Connect app is joined)
-- Fresh install after Plenty Connect was joined: Maps didn't join through Use Plenty Connect?
+None found.
 
 ## Plenty Connect app first
 
@@ -13,17 +12,32 @@
 
 - first install: tapped “Let's start”
 - first install: tapped “I agree, carry on”
-- first install: tapped “Start fresh”
-- first install: tapped “Not now”
+- first install: tapped “Yes, use Plenty Connect”
 - first install: tapped “Download”
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Nl6iS-cIpBvWH6jJtbw_eVR0WqiqIxxPKlPPsOQfgLWIhwhF-g", "dev_hAszxaOz.", "removed", null], ["s1:G8ydX0f94HEfRtz83EBJQ-7icyigUJDzAvtStEHdIDt2hLbX3kM", "dev_YeGZ0IXL.", "on", null]], "records": {"places": {"dev_YeGZ0IXL.": 1, "dev_hAszxaOz.": 1}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:e6fTDPCj13ne7T9N5n0J3EdRbGYFnSy9t2e9QGWQebk3tZvOkA", "dev_dbySg9Uy.", "removed", null], ["s1:n9HMab2elRQymExBQ58vM4xGDwwsixnDeR8lP8cZ9kZYWTUdBpk", "dev_Qj9vgI-V.", "on", null], ["s1:7C4DB7ycW538H1DRaXmsIxuxPnOjW-dswyZmItbjNDn82m6HcVYrHdTRLocnjvTyYpYMA7km", "dev_ZJgh9brf.", "on", null]], "records": {"places": {"dev_Qj9vgI-V.": 1, "dev_ZJgh9brf.": 2}, "tracks": {}}}
+
+## Joined: the screens
+
+- Saved: Navigate up Saved places Search Sort… Home, Tap to set Home Tap to set Work, Tap to set Work Tap to set Lists Hide all ✓ My Places 2 saved places Create a new list
+- Settings › Plenty Connect: opened
+- Settings › Sharing lists: opened
+- Settings › Your data: opened
+- reinstalled: tapped “Let's start”
+- reinstalled: tapped “I agree, carry on”
+- reinstalled: tapped “Yes, use Plenty Connect”
+- reinstalled: tapped “Download”
+- uninstalled and installed again: {"devices": [["s1:e6fTDPCj13ne7T9N5n0J3EdRbGYFnSy9t2e9QGWQebk3tZvOkA", "dev_dbySg9Uy.", "removed", null], ["s1:n9HMab2elRQymExBQ58vM4xGDwwsixnDeR8lP8cZ9kZYWTUdBpk", "dev_Qj9vgI-V.", "on", null], ["s1:7C4DB7ycW538H1DRaXmsIxuxPnOjW-dswyZmItbjNDn82m6HcVYrHdTRLocnjvTyYpYMA7km", "dev_ZJgh9brf.", "removed", "dev_uiUMQRft-y3W"], ["s1:7C4DB7ycW538H1DRaXmsIxuxPnOjW-dswyZmItbjNDn82m6HcVYrHdTRLocnjvTyYpYMA7km", "dev_uiUMQRft.", "on", null]], "records": {"places": {"dev_Qj9vgI-V.": 1, "dev_uiUMQRft.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:e6fTDPCj13ne7T9N5n0J3EdRbGYFnSy9t2e9QGWQebk3tZvOkA", "dev_dbySg9Uy.", "removed", null], ["s1:n9HMab2elRQymExBQ58vM4xGDwwsixnDeR8lP8cZ9kZYWTUdBpk", "dev_Qj9vgI-V.", "on", null], ["s1:7C4DB7ycW538H1DRaXmsIxuxPnOjW-dswyZmItbjNDn82m6HcVYrHdTRLocnjvTyYpYMA7km", "dev_ZJgh9brf.", "removed", "dev_uiUMQRft-y3W"], ["s1:7C4DB7ycW538H1DRaXmsIxuxPnOjW-dswyZmItbjNDn82m6HcVYrHdTRLocnjvTyYpYMA7km", "dev_uiUMQRft.", "on", null]], "records": {"places": {"dev_Qj9vgI-V.": 1, "dev_uiUMQRft.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
+--------- beginning of main
+12-06 09:44:17.930  7242  8106 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-06 09:48:59.287  9780 10491 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 # The test household
@@ -43,5 +57,5 @@
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-cFJX3c
+Plenty Connect 0.20.1 on port 8787, data in /tmp/household-F2Axo4
 ```
