@@ -10,7 +10,8 @@ Any crash is caught with its stack trace. Everything goes in <out>/report.md.
 Usage: screens.py <apk> <out dir>
 
 PLENTY_SCREEN_VARIANT picks the screen it checks on: normal (the default), large-text (text 1.5x), small-phone
-(720x1280), tablet (1600x2560) or sideways (turned). Problems found are listed at the top of the report.
+(720x1280), tablet (1600x2560), sideways (turned) or dim-dark (dark without true black, the whole way through).
+Problems found are listed at the top of the report.
 """
 import os
 import re
@@ -331,6 +332,15 @@ def main():
     for p in ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"]:
         shell(f"pm grant {PKG} android.permission.{p}")
     adb("emu", "geo", "fix", str(TOWNSVILLE[0]), str(TOWNSVILLE[1]))
+    if VARIANT == "dim-dark":
+        # dark without true black (true black is the default), the whole way through: set inside the app through the
+        # shared check switch (PlentyCheckReceiver), then the phone's dark mode
+        shell(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+        time.sleep(8)
+        shell(f"am broadcast -a org.plentysoftware.CHECK -p {PKG} --ez true_black false")
+        shell(f"am force-stop {PKG}")
+        shell("cmd uimode night yes")
+        time.sleep(3)
     adb("logcat", "-b", "crash", "-c")
     adb("logcat", "-c")
 
@@ -513,7 +523,8 @@ def main():
     say()
 
     # ---- A place, directions, maps to download, layers (light, then dark) ----
-    for mode in ("light", "dark"):
+    # (dim-dark: dark only, the light screens are the same as on the normal phone)
+    for mode in (("dark",) if VARIANT == "dim-dark" else ("light", "dark")):
         say(f"## More screens ({mode})")
         shell("cmd uimode night " + ("yes" if mode == "dark" else "no"))
         time.sleep(10)  # Plenty Maps notices within a few seconds and redraws
@@ -608,8 +619,9 @@ def main():
                 shot(f"{out}/{tag}-saved-list.png")
                 say("- a saved list: opened")
         say()
-    shell("cmd uimode night no")
-    time.sleep(3)
+    if VARIANT != "dim-dark":
+        shell("cmd uimode night no")
+        time.sleep(3)
 
     # ---- Everywhere else: every button on each of these screens, one at a time, photographed ----
     # (the normal screen only: it's long, and the other sizes are checked on the main screens above)

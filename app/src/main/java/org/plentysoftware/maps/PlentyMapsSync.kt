@@ -55,6 +55,29 @@ object PlentyMapsSync {
     private const val PULL = "maps_places_v07"
     private const val OLD_SUFFIX = " · Household"
     private val running = AtomicBoolean(false)
+
+    /** This sync's places and lists the server didn't keep: each one's name and the reason, in plain words. */
+    private val notKept = java.util.Collections.synchronizedList(ArrayList<Pair<String, String>>())
+
+    /** Refusals that are how sharing works (a view-only list: the server's copy is put back), not problems. */
+    private val QUIET = setOf(org.plentysoftware.connect.ConnectProblem.VIEW_ONLY, org.plentysoftware.connect.ConnectProblem.NOT_OWNER)
+
+    /** One change the server didn't keep, unless it's a quiet one ([QUIET]). */
+    private fun noteNotKept(name: String?, problem: org.plentysoftware.connect.ConnectProblem?) {
+        if (problem == null || problem.code in QUIET) return
+        notKept += (name?.trim().orEmpty()) to problem.words
+    }
+
+    /**
+     * What to show for the places and lists the server didn't keep: the first by name with the server's reason, and
+     * how many more there were (null when it kept them all). They stay on this phone and go again next time.
+     */
+    internal fun summary(context: Context, refused: List<Pair<String, String>>): String? {
+        val (name, why) = refused.firstOrNull() ?: return null
+        val first = context.getString(if (name.isBlank()) R.string.pm_sync_unnamed else R.string.pm_sync_named, name, why)
+        val more = refused.size - 1
+        return if (more == 0) first else first + " " + context.resources.getQuantityString(R.plurals.pm_sync_more, more, more)
+    }
     private val main = Handler(Looper.getMainLooper())
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -218,6 +241,7 @@ object PlentyMapsSync {
         }
         Thread {
             var loaded = false
+            notKept.clear()
             val problem = try {
                 // Your places load in the background after the engine starts (a cold start: MwmActivity.onResume
                 // comes first). Until they have, the lists here are empty or half there, and sending them would take
@@ -238,7 +262,7 @@ object PlentyMapsSync {
                     }
                     Connect.setLastSync(app, System.currentTimeMillis())
                 }
-                null
+                summary(app, notKept.toList())
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -410,7 +434,8 @@ object PlentyMapsSync {
             }
             shareOf[id] = shareOf(app, list)
         }
-        ConnectPush(app, client).push(PLACES, records) { shareOf[it] ?: Sharing.PRIVATE }
+        val result = ConnectPush(app, client).push(PLACES, records) { shareOf[it] ?: Sharing.PRIVATE }
+        for (problem in result.problems) noteNotKept((records[problem.localId]?.get("name") as? JsonPrimitive)?.contentOrNull, problem)
     }
 
     // ------------------------------------------------------------------ your other phones
@@ -525,6 +550,7 @@ object PlentyMapsSync {
             val (sid, p) = what[i]
             if (!ok) {
                 refused = true
+                noteNotKept(p?.name, org.plentysoftware.connect.ConnectProblem.of(r, sid, PLACES, ""))
                 return@forEachIndexed
             }
             val rev = r["rev"]?.jsonPrimitive?.longOrNull ?: 0
@@ -682,6 +708,7 @@ object PlentyMapsSync {
             val (m, pid, p) = what.getOrNull(i) ?: return@forEachIndexed
             if (r["ok"]?.jsonPrimitive?.booleanOrNull != true) {
                 refused = true
+                noteNotKept(p?.name, org.plentysoftware.connect.ConnectProblem.of(r, pid, PLACES, ""))
                 return@forEachIndexed
             }
             val rev = r["rev"]?.jsonPrimitive?.longOrNull ?: 0

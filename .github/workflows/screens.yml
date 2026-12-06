@@ -2,19 +2,20 @@ name: Plenty Maps screens
 
 # Builds the app for an Android emulator once (release code, x86_64), then on emulators:
 #   - the screen check (tools/plenty/screens.py) on every screen variant: a normal phone, large text, a small phone,
-#     a tablet and sideways. Each opens every screen in light and dark and taps every button on the map.
+#     a tablet, sideways and dim dark (dark without true black). Each opens every screen in light and dark (dim dark:
+#     dark only) and taps every button on the map.
 #   - the household check (tools/plenty/household.py): the Plenty Connect app joined first, Maps joining through
 #     "Use Plenty Connect?", Declan's old phone's place coming back, the work phone's staying its own, uninstall and
 #     install again, leave and join again, all checked on a test Plenty Connect server.
 # Reports and screenshots go to the ci-results branch: "screens" (normal), "screens-<variant>", "household-release",
 # "household-debug" (the debug build, its own app id); from a work branch with the branch's name in them.
-# Runs on every push to main, or start it by hand. About an hour to build (the engine), then the checks side by side.
+# Runs on every push to main and to a round's work branches, or start it by hand. About an hour to build (the engine), then the checks side by side.
 on:
   workflow_dispatch:
   push:
-    # main, and a round's branches before they go to main (round/..., p1-..., p2-...): a work branch's results have
+    # main, and a round's branches before they go to main (round/..., p1-..., p2-..., p3-...): a work branch's results have
     # their own folders on ci-results ("screens-p2-maps", "household-p2-maps-release", ...)
-    branches: [main, 'round/**', 'p1-*', 'p2-*']
+    branches: [main, 'round/**', 'p1-*', 'p2-*', 'p3-*']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -200,7 +201,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [normal, large-text, small-phone, tablet, sideways]
+        variant: [normal, large-text, small-phone, tablet, sideways, dim-dark]
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
