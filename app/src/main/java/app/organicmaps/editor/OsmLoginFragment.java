@@ -79,7 +79,7 @@ public class OsmLoginFragment extends BaseMwmToolbarFragment
 
   private void onAuthFail()
   {
-    new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
+    new org.plentysoftware.ui.PlentyAlertBuilder(requireActivity())
         .setTitle(R.string.editor_login_error_dialog)
         .setPositiveButton(R.string.ok, null)
         .show();

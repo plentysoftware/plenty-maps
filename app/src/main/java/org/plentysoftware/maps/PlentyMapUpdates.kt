@@ -17,11 +17,13 @@ object PlentyMapUpdates {
     const val OFF = "off"
     const val WIFI = "wifi"
     const val WIFI_CHARGING = "wifi_charging"
-    private const val KEY = "plenty_auto_update_maps"
-    private const val LAST = "plenty_auto_update_last"
+    /** The setting (in Plenty Maps' settings file, so it goes to a new phone). */
+    const val KEY = "plenty_auto_update_maps"
+    /** When it last looked: this phone's own (never in a settings file). */
+    private const val LAST = "last_auto_update_maps"
     private const val GAP = 12 * 60 * 60 * 1000L
 
-    private fun prefs(c: Context) = c.getSharedPreferences("plenty_maps", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = c.getSharedPreferences(PlentyMaps.PREFS, Context.MODE_PRIVATE)
 
     fun mode(c: Context) = prefs(c).getString(KEY, OFF) ?: OFF
     fun setMode(c: Context, v: String) = prefs(c).edit().putString(KEY, v).apply()

@@ -138,15 +138,20 @@ jobs:
             echo "$TAG is already released."
             exit 0
           fi
-          notes="docs/plenty/release-notes/${TAG}.md"
+          # this release's note (plain words, for people): .github/release-note.md, or an older one kept in docs
+          notes=".github/release-note.md"
+          [ -f "docs/plenty/release-notes/${TAG}.md" ] && notes="docs/plenty/release-notes/${TAG}.md"
           [ -f "$notes" ] || notes=/dev/null
           files=("${{ steps.apk.outputs.file }}" "${{ steps.apk.outputs.file }}.sha256")
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           fp=$("$apksigner" verify --print-certs "${files[0]}" 2>/dev/null | sed -n 's/.*SHA-256 digest: //p' | head -1) || fp=""
           cat "$notes" > /tmp/release-notes.md
           [ -n "$fp" ] && printf '\n\nSigning certificate SHA-256: `%s`\n' "$fp" >> /tmp/release-notes.md || true
+          # 0.x versions are beta releases (pre-release on GitHub until 1.0.0)
+          pre=""
+          case "${{ steps.apk.outputs.version }}" in 0.*) pre="--prerelease" ;; esac
           gh release create "$TAG" "${files[@]}" --target "$GITHUB_SHA" \
-            --title "Plenty Maps ${{ steps.apk.outputs.version }} (testing)" --notes-file /tmp/release-notes.md --latest
+            --title "Plenty Maps ${{ steps.apk.outputs.version }} (beta)" --notes-file /tmp/release-notes.md $pre
 
       - name: Save the build log for checking
         if: always()

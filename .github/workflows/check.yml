@@ -73,4 +73,8 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash tools/plenty/publish_ci_result.sh "check" "${{ job.status }}" build.log app/build/reports/lint-results-release.txt
+        run: |
+          # main: "check"; a work branch (p2-maps): "build-p2-maps", like the other Plenty apps' Build
+          kind=check
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash tools/plenty/publish_ci_result.sh "$kind" "${{ job.status }}" build.log app/build/reports/lint-results-release.txt

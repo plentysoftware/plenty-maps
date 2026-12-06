@@ -206,7 +206,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
       int checked = currentType;
 
-      new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
+      new org.plentysoftware.ui.PlentyAlertBuilder(requireActivity())
           .setTitle(R.string.sort_categories)
           .setSingleChoiceItems(options, checked, (dialog, which) -> {
             BookmarkManager.INSTANCE.setCategorySortType(sortTypes[which]);
@@ -486,7 +486,7 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
   private void showNoFileManagerError()
   {
-    new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
+    new org.plentysoftware.ui.PlentyAlertBuilder(requireActivity())
         .setMessage(R.string.error_no_file_manager_app)
         .setPositiveButton(android.R.string.ok, (dialog, which) -> dialog.dismiss())
         .show();

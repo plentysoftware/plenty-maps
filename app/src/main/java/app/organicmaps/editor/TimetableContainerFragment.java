@@ -153,7 +153,7 @@ public class TimetableContainerFragment extends BaseMwmFragment implements Timet
       if (activity == null)
         return;
 
-      new org.plentysoftware.maps.PlentyAlertBuilder(activity)
+      new org.plentysoftware.ui.PlentyAlertBuilder(activity)
           .setMessage(R.string.editor_correct_mistake)
           .setPositiveButton(android.R.string.ok, null)
           .show();

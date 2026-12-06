@@ -6,13 +6,15 @@ name: Plenty Maps screens
 #   - the household check (tools/plenty/household.py): the Plenty Connect app joined first, Maps joining through
 #     "Use Plenty Connect?", Declan's old phone's place coming back, the work phone's staying its own, uninstall and
 #     install again, leave and join again, all checked on a test Plenty Connect server.
-# Reports and screenshots go to the ci-results branch: "screens" (normal), "screens-<variant>", "household-release".
+# Reports and screenshots go to the ci-results branch: "screens" (normal), "screens-<variant>", "household-release",
+# "household-debug" (the debug build, its own app id); from a work branch with the branch's name in them.
 # Runs on every push to main, or start it by hand. About an hour to build (the engine), then the checks side by side.
 on:
   workflow_dispatch:
   push:
-    # main, and a round's branch before it goes to main (round/...)
-    branches: [main, 'round/**']
+    # main, and a round's branches before they go to main (round/..., p1-..., p2-...): a work branch's results have
+    # their own folders on ci-results ("screens-p2-maps", "household-p2-maps-release", ...)
+    branches: [main, 'round/**', 'p1-*', 'p2-*']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -101,7 +103,94 @@ jobs:
         if: failure()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash plenty-apps/tools/publish_ci_result.sh "screens" "build failed" build.log
+        run: |
+          kind=screens
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="screens-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "build failed" build.log
+
+  build-debug:
+    name: Build the emulator APK (debug)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SKIP_PYTHON_VENV: "1"
+    steps:
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/node_modules /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ninja-build ccache jq icu-devtools optipng \
+            qt6-base-dev qt6-declarative-dev qt6-positioning-dev libqt6svg6-dev \
+            libfreetype-dev libharfbuzz-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
+            zlib1g-dev python3-pip
+          pip install --break-system-packages "protobuf>=3.20,<4.0"
+
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+
+      - name: Checkout the CoMaps engine
+        run: git submodule update --depth 1 --init --recursive --jobs=8
+
+      - name: Set up Java 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - name: Apply the Plenty map colours and engine additions
+        run: python3 tools/plenty/apply_palette.py engine && python3 tools/plenty/apply_engine.py engine
+
+      - name: Cache world map
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: engine/data/world_mwm
+          key: world-mwm-${{ hashFiles('engine/data/countries.txt') }}
+          restore-keys: world-mwm-
+
+      - name: Cache native build
+        uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2
+        with:
+          key: plenty-emulator-x86_64-debug
+          max-size: 2G
+
+      - name: Configure the engine
+        working-directory: engine
+        run: ./configure.sh
+
+      - name: Build the emulator APK
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          set -o pipefail
+          # The debug build (its own app id, ".debug"), for x86_64, for the household check. Never published.
+          ./gradlew -Px86_64 :app:assembleDebug 2>&1 | tee build.log
+          cp "$(ls app/build/outputs/apk/debug/*.apk | head -1)" screens-debug.apk
+
+      - name: Keep the APK for the checks
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: screens-debug-apk
+          path: screens-debug.apk
+          retention-days: 3
+
+      - name: Save the build log if it failed
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          kind=household-debug
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="household-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')-debug"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "build failed" build.log
 
   screens:
     name: Screen check (${{ matrix.variant }})
@@ -155,6 +244,7 @@ jobs:
         run: |
           [ -f shots/report.md ] && cp shots/report.md report.md
           kind='screens${{ matrix.variant != 'normal' && format('-{0}', matrix.variant) || '' }}'
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="screens-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')${{ matrix.variant != 'normal' && format('-{0}', matrix.variant) || '' }}"; fi
           bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md shots
 
   household:
@@ -256,4 +346,109 @@ jobs:
           [ -f out/report.md ] && cp out/report.md report.md
           [ -f .household/out/household.md ] && cat .household/out/household.md >> report.md
           [ -f .household/out/server.log ] && { echo; echo '## Server log'; echo '```'; tail -50 .household/out/server.log; echo '```'; } >> report.md
-          bash plenty-apps/tools/publish_ci_result.sh "household-release" "${{ job.status }}" build.log report.md out/shots
+          kind=household-release
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="household-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')-release"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md out/shots
+
+  household-debug:
+    name: Household check, debug build (Plenty Connect joined)
+    needs: build-debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - name: Checkout the shared tools
+        run: |
+          git submodule update --depth 1 --init plenty-apps
+          sudo apt-get install -y optipng >/dev/null 2>&1 || true
+
+      - name: Checkout Plenty Connect
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: plentysoftware/plenty-connect
+          path: .household/plenty-connect
+          submodules: recursive
+
+      # the check's own tools from plenty-apps main (the scenario checks and the test household change there)
+      - name: Checkout the household tools
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: plentysoftware/plenty-apps
+          path: .household/plenty-apps
+
+      - name: Get the APK
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: screens-debug-apk
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Set up Java 17
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - name: Build the Plenty Connect app
+        working-directory: .household/plenty-connect/android
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleFossRelease 2>&1 | tee -a "$GITHUB_WORKSPACE/build.log"
+          cp "$(ls app/build/outputs/apk/foss/release/*.apk | head -1)" "$GITHUB_WORKSPACE/connect.apk"
+
+      # both apps get the same throwaway key, so they trust each other the way the real ones do
+      - name: Sign both with one key
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/ci.jks" -alias ci -keyalg RSA -keysize 2048 -validity 30 -storepass cicicici -keypass cicicici -dname CN=PlentyCI
+          signer="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          for a in screens-debug.apk connect.apk; do
+            "$signer" sign --ks "$RUNNER_TEMP/ci.jks" --ks-pass pass:cicicici --key-pass pass:cicicici --ks-key-alias ci --out "signed-$a" "$a"
+            mv "signed-$a" "$a"
+          done
+
+      - name: Start the test household
+        run: |
+          node .household/plenty-apps/tools/household.mjs .household/plenty-connect .household/out
+          echo "PLENTY_HOUSEHOLD=$(cat .household/out/join.txt)" >> "$GITHUB_ENV"
+          echo "PLENTY_HOUSEHOLD_DIR=$GITHUB_WORKSPACE/.household/out" >> "$GITHUB_ENV"
+          echo "PLENTY_CONNECT_APK=$GITHUB_WORKSPACE/connect.apk" >> "$GITHUB_ENV"
+          echo "PLENTY_CHECK_TOOLS=$GITHUB_WORKSPACE/.household/plenty-apps/tools" >> "$GITHUB_ENV"
+
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Join, sync, and run the scenarios
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: PLENTY_MAPS_PKG=org.plentysoftware.maps.debug python3 tools/plenty/household.py screens-debug.apk out 2>&1 | tee -a build.log
+
+      - name: Save the screenshots and report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -f out/report.md ] && cp out/report.md report.md
+          [ -f .household/out/household.md ] && cat .household/out/household.md >> report.md
+          [ -f .household/out/server.log ] && { echo; echo '## Server log'; echo '```'; tail -50 .household/out/server.log; echo '```'; } >> report.md
+          kind=household-debug
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then kind="household-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')-debug"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md out/shots

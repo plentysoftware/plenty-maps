@@ -20,9 +20,6 @@
   <uses-feature
       android:name="android.hardware.location.gps"
       android:required="false"/>
-  <uses-permission
-      android:name="android.permission.READ_EXTERNAL_STORAGE"
-      android:maxSdkVersion="22" />
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
@@ -388,12 +385,24 @@
     <activity android:name="org.fossify.commons.activities.LicenseActivity" android:theme="@style/AppTheme" tools:node="merge" />
     <activity android:name="org.fossify.commons.activities.AppLockActivity" android:theme="@style/AppTheme" tools:node="merge" />
 
-    <!-- Plenty: settings, the same as every Plenty app -->
+    <!-- Plenty: settings, the same as every Plenty app. Not exported: other apps (and Android's "App settings" link)
+         come in through the alias, which only ever opens the main page. -->
     <activity
         android:name="org.plentysoftware.maps.MapsSettingsActivity"
         android:exported="false"
         android:label="@string/settings"
+        android:windowSoftInputMode="adjustResize"
         android:theme="@style/AppTheme" />
+    <activity-alias
+        android:name="org.plentysoftware.maps.SettingsEntry"
+        android:exported="true"
+        android:label="@string/settings"
+        android:targetActivity="org.plentysoftware.maps.MapsSettingsActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </intent-filter>
+    </activity-alias>
 
     <!-- Plenty: restore maps and saved places from a folder (first start) -->
     <activity
@@ -424,17 +433,14 @@
         android:parentActivityName="app.organicmaps.MwmActivity"
         android:windowSoftInputMode="stateVisible|adjustResize" />
 
+    <!-- Plenty: CoMaps' own settings screens open only from Plenty's settings (it builds a screen from a name it's
+         given, so no other app may start it). Android's "App settings" link opens Plenty's settings (below). -->
     <activity
         android:name="app.organicmaps.settings.SettingsActivity"
         android:configChanges="orientation|screenLayout|screenSize"
         android:screenOrientation="fullUser"
-        android:exported="true"
-        android:parentActivityName="app.organicmaps.MwmActivity" >
-        <intent-filter>
-            <action android:name="android.intent.action.APPLICATION_PREFERENCES"/>
-            <category android:name="android.intent.category.DEFAULT"/>
-        </intent-filter>
-    </activity>
+        android:exported="false"
+        android:parentActivityName="app.organicmaps.MwmActivity" />
 
     <activity
         android:name="app.organicmaps.help.HelpActivity"

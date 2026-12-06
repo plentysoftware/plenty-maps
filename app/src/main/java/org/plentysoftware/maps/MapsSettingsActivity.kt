@@ -3,24 +3,22 @@ package org.plentysoftware.maps
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import app.organicmaps.BuildConfig
 import app.organicmaps.R
-import app.organicmaps.help.HelpActivity
 import app.organicmaps.sdk.settings.UnitLocale
-import app.organicmaps.settings.SettingsActivity
 import org.plentysoftware.theme.PlentyRegion
+import org.plentysoftware.settings.ConnectPage
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
 import org.plentysoftware.settings.SharedPages
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.extensions.toast
 
 /**
- * Plenty Maps' settings, the same shape as every Plenty app: its own sections first (Maps and navigation,
- * Home and Work, OpenStreetMap), then Look and feel, Sync and your data, Privacy and security, and Help. The map's
- * own detailed settings are CoMaps' pages, opened from here.
+ * Plenty Maps' settings, the same shape and pages as every Plenty app (SharedPages.main): Plenty Connect (with
+ * Sharing lists and Other ways to sync), Your data, Maps' own sections (Maps and navigation, Your places), then
+ * Notifications, Permissions, the look, Privacy and security, Advanced (the map engine's technical settings) and
+ * Help. The map's own detailed settings are pages of their own here ([MapsPages]); a few open CoMaps' screens.
  */
 class MapsSettingsActivity : BaseSimpleActivity() {
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)
@@ -39,7 +37,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         PlentyEngine.start(this)
         super.onCreate(savedInstanceState)
         screen = PlentySettingsScreen(this, ::page) { row ->
-            // Units in Language and region is the map's units too (distances, speeds, heights)
+            // Units in Format is the map's units too (distances, speeds, heights)
             if (row.title == s(org.fossify.commons.R.string.plenty_units)) unitsToMap()
             if (SharedPages.changesLook(row, this)) recreate()
         }
@@ -59,7 +57,7 @@ class MapsSettingsActivity : BaseSimpleActivity() {
         }
     }
 
-    /** If the units were changed in Navigation (CoMaps' page), show that here too. */
+    /** If the units were changed by the map itself (an old setting), show that in Format too. */
     private fun unitsFromMap() {
         try {
             val map = UnitLocale.getUnits()
@@ -74,36 +72,20 @@ class MapsSettingsActivity : BaseSimpleActivity() {
 
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
-        ABOUT -> about()
+        // Maps' own About page (before 0.20.0): the shared one now
+        OLD_ABOUT -> SharedPages.shared(this, SharedPages.ABOUT) { screen.draw() }
         ABOUT_COMAPS -> aboutCoMaps()
         HOUSEHOLD -> household()
         DATA -> data()
-        org.plentysoftware.settings.ConnectPage.ID -> org.plentysoftware.settings.ConnectPage.page(
+        ConnectPage.ID -> ConnectPage.page(
             activity = this,
             kinds = listOf(PlentyMapsSync.PLACES to s(R.string.pm_sync_places)),
-            syncNow = {
-                toast(org.fossify.commons.R.string.plenty_connect_syncing)
-                PlentyMapsSync.maybeSync(this, force = true) { problem ->
-                    runOnUiThread {
-                        toast(problem ?: s(org.fossify.commons.R.string.plenty_connect_sync_done))
-                        if (!isDestroyed) screen.draw()
-                    }
-                }
-            },
+            // Sync now runs the sync registered with ConnectSync (PlentyMaps.setUp) and shows how it went on the page
+            syncNow = { PlentyMapsSync.maybeSync(this, force = true) },
             redraw = { screen.draw() },
         )
         else -> pages.page(id) ?: SharedPages.shared(this, id) { screen.draw() }
     }
-
-    /** One of CoMaps' own settings pages, opened straight away. */
-    private fun coMaps(title: Int, fragment: String, icon: Int, info: Int? = null) =
-        SettingsRow.Action(s(title), info?.let { s(it) }, icon = icon) { a ->
-            a.startActivity(
-                Intent(a, SettingsActivity::class.java)
-                    .putExtra(SettingsActivity.EXTRA_FRAGMENT, "app.organicmaps.settings.$fragment")
-                    .putExtra(SettingsActivity.EXTRA_TITLE, s(title))
-            )
-        }
 
     private fun main(): SettingsPage {
         SharedPages.issuesUrl = "$REPO/issues"
@@ -131,30 +113,42 @@ class MapsSettingsActivity : BaseSimpleActivity() {
                         SettingsRow.Action(s(R.string.plenty_work), value = { placeValue(PlentyPlaces.WORK) }, icon = R.drawable.plenty_ic_work) { a ->
                             PlentyPlaces.choose(a, PlentyPlaces.WORK) { screen.draw() }
                         },
-                        SettingsRow.Action(s(R.string.pm_settings_osm), s(R.string.pm_settings_osm_info), icon = org.fossify.commons.R.drawable.plenty_ic_person) { a ->
+                        SettingsRow.Action(s(R.string.pm_settings_osm), icon = org.fossify.commons.R.drawable.plenty_ic_person) { a ->
                             a.startActivity(Intent(a, app.organicmaps.editor.ProfileActivity::class.java))
                         },
                     )
                 ),
             ),
-            // Navigation's voice and download notifications are Android's own channels: shown by the shared row.
+            // Navigation, track recording and map downloads show Android notifications (its own channels): the
+            // shared Notifications page opens Android's settings for them.
             connectRows = listOf(
-                SettingsRow.Page(s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD,
-                    summary = { PlentyMapsSync.sharedCount(this).takeIf { it > 0 }?.toString() }),
+                SettingsRow.Page(s(R.string.pm_household), org.fossify.commons.R.drawable.plenty_ic_home, HOUSEHOLD),
             ),
             privacyRows = listOf(
                 SettingsRow.Page(s(R.string.pm_settings_more), org.fossify.commons.R.drawable.plenty_ic_lock, MapsPages.MORE),
-                SettingsRow.Page(s(R.string.pm_settings_tinker), org.fossify.commons.R.drawable.plenty_ic_key, MapsPages.TINKER),
             ),
+            // the map engine's technical settings: logs, your own map download server, how map links open
+            advanced = pages.advanced(),
             dataPage = DATA,
             helpUrl = "$REPO#help",
-            aboutPage = ABOUT,
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                credits = listOf(
+                    s(R.string.pm_credits_comaps) to "https://www.comaps.app/",
+                    s(R.string.pm_comaps_organic) to "https://organicmaps.app/",
+                    s(R.string.pm_osm_copyright) to "https://www.openstreetmap.org/copyright",
+                ),
+                extra = listOf(
+                    SettingsRow.Action(s(R.string.pm_privacy_policy)) { open(it, PlentyMaps.PRIVACY_URL) },
+                    SettingsRow.Page(s(R.string.pm_about_comaps), org.fossify.commons.R.drawable.plenty_ic_info, ABOUT_COMAPS),
+                ),
+            ),
         )
     }
 
     /**
-     * Your data: Move your data and Export everything (the same in every app), then Maps' own saved places: import
-     * and export them as files (these were at the bottom of Saved), and restore from a backup.
+     * Your data (the same in every app), with Maps' own "Saved places" in it: import and export them as files, restore
+     * from a backup, and your lists and tracks.
      */
     private fun data() = SharedPages.yourData(this, listOf(
         SettingsSection(s(R.string.pm_data_places), listOf(
@@ -208,32 +202,6 @@ class MapsSettingsActivity : BaseSimpleActivity() {
 
     private fun placeValue(which: String) = s(if (PlentyPlaces.get(this, which) == null) R.string.pm_not_set else R.string.pm_set)
 
-    private fun about() = SettingsPage(
-        ABOUT, s(R.string.pm_about_title), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.pm_about_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.pm_version), value = { BuildConfig.VERSION_NAME }) {},
-                    SettingsRow.Action(s(R.string.pm_whats_new), s(R.string.pm_whats_new_info)) {
-                        open(it, "$REPO/releases/tag/v" + BuildConfig.VERSION_NAME.substringBefore("-"))
-                    },
-                    SettingsRow.Action(s(R.string.pm_licence), value = { "GPL-3.0" }) { open(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.pm_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
-                    SettingsRow.Action(s(R.string.pm_privacy_policy)) { open(it, PlentyMaps.PRIVACY_URL) },
-                )
-            ),
-            SettingsSection(
-                s(R.string.pm_credits), listOf(
-                    SettingsRow.Note(s(R.string.pm_credits_body)),
-                    // About CoMaps and Supporting it, on one page
-                    SettingsRow.Page(s(R.string.pm_about_comaps), org.fossify.commons.R.drawable.plenty_ic_info, ABOUT_COMAPS),
-                    SettingsRow.Action(s(R.string.pm_osm_copyright), icon = org.fossify.commons.R.drawable.plenty_ic_globe) {
-                        open(it, "https://www.openstreetmap.org/copyright")
-                    },
-                )
-            ),
-        )
-    )
-
     /** CoMaps, whose map engine and maps Plenty Maps uses: what it is, how to support it, its code and licence. */
     private fun aboutCoMaps() = SettingsPage(
         ABOUT_COMAPS, s(R.string.pm_about_comaps), org.fossify.commons.R.drawable.plenty_ic_info, s(R.string.pm_comaps_desc), listOf(
@@ -256,7 +224,8 @@ class MapsSettingsActivity : BaseSimpleActivity() {
     private fun open(activity: Activity, url: String) = SharedPages.openLink(activity, url)
 
     companion object {
-        const val ABOUT = "about"
+        /** Before 0.20.0 Maps had its own About page: an old link to it opens the shared one. */
+        private const val OLD_ABOUT = "about"
         const val ABOUT_COMAPS = "about_comaps"
         const val HOUSEHOLD = "household"
         const val DATA = "maps_data"

@@ -41,6 +41,9 @@ public class WikiArticleFragment extends BaseMwmFragment
     WebSettings settings = webView.getSettings();
     settings.setBuiltInZoomControls(false);
     settings.setDisplayZoomControls(false);
+    // Plenty: a place's description (from the map or a saved-place file someone sent) can't reach the phone's files
+    settings.setAllowFileAccess(false);
+    settings.setAllowContentAccess(false);
 
     final String textColor = colorToCssHex(android.R.attr.textColorPrimary);
     final String textColorSecondary = colorToCssHex(android.R.attr.textColorSecondary);

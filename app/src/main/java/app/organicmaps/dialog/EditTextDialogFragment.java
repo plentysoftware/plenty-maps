@@ -112,7 +112,7 @@ public class EditTextDialogFragment extends DialogFragment
       negativeButtonText = args.getString(ARG_NEGATIVE_BUTTON);
     }
 
-    AlertDialog editTextDialog = new org.plentysoftware.maps.PlentyAlertBuilder(requireActivity())
+    AlertDialog editTextDialog = new org.plentysoftware.ui.PlentyAlertBuilder(requireActivity())
                                      .setTitle(mTitle)
                                      .setView(buildView())
                                      .setNegativeButton(negativeButtonText, null)
@@ -121,6 +121,8 @@ public class EditTextDialogFragment extends DialogFragment
 
     // Set up onClick listener for mPositiveButton.
     editTextDialog.setOnShowListener((dialog) -> {
+      // Plenty: this listener replaces the shared builder's own, so the Plenty look is put on here
+      org.plentysoftware.ui.PlentyDialogs.INSTANCE.style(requireActivity(), editTextDialog);
       Button positiveButton = editTextDialog.getButton(DialogInterface.BUTTON_POSITIVE);
 
       positiveButton.setOnClickListener(view -> {

@@ -8,7 +8,8 @@ the map engine starts late, and the screens are CoMaps' own. This does the same 
 
   1. the Plenty Connect app is installed and joined to the household, the way most people set up;
   2. Maps is installed and joins through "Use Plenty Connect?" in its first-time setup, then opens the map, which
-     syncs: Declan's old phone's place must come back (ConnectRestore), his work phone's must stay that phone's;
+     syncs: Declan's old phone's place must come back (ConnectRestore); his work phone's shows too (two phones on
+     one account show each other's places) but stays that phone's record on the server (never taken over or doubled);
   3. the joined screens: Saved, Settings, the Plenty Connect page, Sharing lists, Your data;
   4. the scenarios, each checked on the server itself (household_check.mjs): uninstall and install again (nothing
      lost or doubled, the old install replaced), and leave and join again (the same device, nothing lost or doubled).
@@ -199,22 +200,25 @@ def joined_screens():
         shot("saved lists joined")
         words = " ".join(s.signature(s.dump()))
         note(f"- Saved: {words[:400]}")
-        if "From your other phone" in words:
-            problems.append("Saved shows the work phone's place (that phone's own, still on the server)")
-        # the old phone's place is in a list: open the lists until it's found
-        found = "From your old phone" in words
+        # the old phone's place came back (ConnectRestore), and the work phone's shows too (two phones on one
+        # account show each other's places): open the lists until both are found
+        found = {m: m in words for m in ("From your old phone", "From your other phone")}
         for n in [x for x in s.nodes(s.dump()) if x.get("package") == PKG and x.get("resource-id", "").endswith("name")][:4]:
-            if found:
+            if all(found.values()):
                 break
             s.tap(n)
             time.sleep(2)
-            found = "From your old phone" in " ".join(s.signature(s.dump()))
-            if found:
-                shot("old phones place in its list")
+            inside = " ".join(s.signature(s.dump()))
+            for m in found:
+                if not found[m] and m in inside:
+                    found[m] = True
+                    shot(("old" if "old" in m else "other") + " phones place in its list")
             s.shell("input keyevent KEYCODE_BACK")
             time.sleep(1.5)
-        if not found:
+        if not found["From your old phone"]:
             problems.append("First install: the old phone's place isn't in any list in Saved")
+        if not found["From your other phone"]:
+            problems.append("Two phones on one account: the work phone's place isn't in any list in Saved")
     s.to_map()
     if s.tap_text("Menu", wait=2) and s.tap_text("Settings", wait=3):
         shot("settings joined")

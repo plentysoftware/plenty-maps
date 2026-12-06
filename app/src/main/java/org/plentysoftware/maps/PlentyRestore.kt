@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import app.organicmaps.sdk.settings.StoragePathManager
-import org.plentysoftware.ui.showPlenty
 import org.json.JSONObject
 import java.io.File
 
@@ -48,12 +47,12 @@ class PlentyRestoreActivity : AppCompatActivity() {
             .setTitle(R.string.plenty_restore_title)
             .setMessage(R.string.plenty_restore_copying)
             .setCancelable(false)
-            .showPlenty(this)
+            .show()
         Thread {
             val result = try {
                 PlentyRestore.copyFrom(applicationContext, tree)
             } catch (e: Exception) {
-                Log.w("PlentyRestore", "Restore failed", e)
+                Log.w("PlentyRestore", "Restore failed: ${e.javaClass.simpleName}")
                 null
             }
             runOnUiThread {
@@ -147,7 +146,7 @@ object PlentyRestore {
                 // "temporary": the engine deletes our copy once it has the places in its own files
                 BookmarkManager.INSTANCE.loadBookmarksFile(f.absolutePath, true)
             } catch (e: Exception) {
-                Log.w(TAG, "Couldn't add ${f.name}", e)
+                Log.w(TAG, "A file couldn't be added: ${e.javaClass.simpleName}")
                 f.delete()
             }
         }
