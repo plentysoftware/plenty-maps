@@ -18,7 +18,7 @@ _Loaded automatically at the start of every session. Kept short on purpose. The 
   - data / database: the map engine's bookmarks (`BookmarkManager`), `PlentyMapsShare.kt` (Your data), `PlentyMaps.kt` (settings files)
 - **App decisions that stick:**
   - Downloaded maps never sync: each phone keeps its own.
-  - The engine's own settings stay in its native config; only the Android-side ones are in settings files.
+  - The engine's own settings (dark map, 3D, roads to avoid, mobile data...) are one more settings file, `plenty_maps_engine` (`PlentyEngineSettings.kt`): a settings-file view over the engine's native config. They need the engine up; while it's down a value waits and is applied as the engine starts. Add a new engine setting to its table there, with a default and the range it takes. Search history and Google location can only be turned off by a file. Map text size (needs the map showing), where maps are saved (this phone's) and the voice (the phone's voices) are not in it.
   - Engine colours and additions are applied in CI (`tools/plenty/apply_palette.py`, `apply_engine.py`).
   - The screens check is Maps' own (`tools/plenty/screens.py`), not the shared one: the map needs its own taps.
   - Clone with `--depth 10`: the repo is big.

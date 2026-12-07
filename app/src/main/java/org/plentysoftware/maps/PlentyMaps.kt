@@ -68,8 +68,10 @@ object PlentyMaps {
 
     /**
      * Every settings file of Plenty Maps' own, with each setting you can change and its default, so settings files,
-     * Export everything, Move your data and a new phone get them all. The map engine keeps most of its own settings
-     * (the dark map, voice, map text size and the like) in its own file, which travels with your maps, not here.
+     * Export everything, Move your data and a new phone get them all. The map engine keeps its own settings (the dark
+     * map, 3D, roads to avoid, mobile data and the like) in its own file: [PlentyEngineSettings] shows them as one more
+     * settings file here. Not in any: where maps are saved (this phone's), the map's text size (it needs the map
+     * showing) and the voice (it depends on the phone's voices).
      */
     private fun settingsFiles(app: Application) {
         val old = app.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
@@ -90,11 +92,17 @@ object PlentyMaps {
         // this phone's backup folder (CoMaps' own backups) is this phone's own: never in a settings file, Move or phone
         // sync, and never taken from one
         PlentySettingsFile.phoneOnly(MAP_SETTINGS, "backup_location")
+        // the map engine's own settings; search history and Google location are privacy: a file only ever turns them off
+        PlentySettingsFile.addFile(PlentyEngineSettings.FILE, defaults = PlentyEngineSettings.defaults()) { PlentyEngineSettings.store(it) }
+        PlentySettingsFile.protect(PlentyEngineSettings.FILE, PlentyEngineSettings.SEARCH_HISTORY, safeValue = false)
+        PlentySettingsFile.protect(PlentyEngineSettings.FILE, PlentyEngineSettings.GOOGLE_LOCATION, safeValue = false)
         val cameras = setOf(s(R.string.auto_enum_value), s(R.string.always_enum_value), s(R.string.never_enum_value))
         PlentySettingsRules.appTextRules = PlentySettingsRules.appTextRules + mapOf(
             PlentyMapUpdates.KEY to { v: String -> v in setOf(PlentyMapUpdates.OFF, PlentyMapUpdates.WIFI, PlentyMapUpdates.WIFI_CHARGING) },
             PlentyMapsSync.SHARES_KEY to { v: String -> PlentyMapsSync.validShares(v) },
             s(R.string.pref_tts_speed_cameras) to { v: String -> v in cameras },
+            PlentyEngineSettings.MAP_THEME to { v: String -> v in setOf(Config.UiTheme.DEFAULT, Config.UiTheme.NIGHT, Config.UiTheme.AUTO, Config.UiTheme.NAV_AUTO) },
+            PlentyEngineSettings.MOBILE_DATA to { v: String -> v in setOf("ASK", "ALWAYS", "NEVER") },
         )
     }
 }
