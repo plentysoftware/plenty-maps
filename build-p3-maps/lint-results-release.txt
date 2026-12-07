@@ -1737,7 +1737,7 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:57: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
                     p.edit().putBoolean(DARK_FOLLOWS, true).apply()
                     ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:77: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMaps.kt:79: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         if (old.contains("dark_follows_phone")) old.edit().putBoolean(DARK_FOLLOWS, old.getBoolean("dark_follows_phone", false)).remove("dark_follows_phone").apply()
                                                 ~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsPhoneSync.kt:383: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
