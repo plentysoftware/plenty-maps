@@ -1,9 +1,9 @@
 # household-p3-maps-release: success
 
-- commit: 7da336d29f50e2633605ef73b94007bb4ebc0151
+- commit: 04c726b5e9f3784f97de6bb00c7a8683ef6bb2d0
 - ref: p3-maps
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47657240755
-- time: 2026-12-06T16:09:06Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47774588461
+- time: 2026-12-07T08:46:46Z
 
 ## Errors
 ```
@@ -74,13 +74,13 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:compileFossReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796572285709.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796632256947.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 4s
+BUILD SUCCESSFUL in 3m 3s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,7 +106,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:4axiR_TbKdsfir4Nllnhc5weBkHZOhZMEMvlr_oJmzAk6w4rYg", "dev_DzQrMOuw.", "removed", null], ["s1:QerOJuTozffwP7cSExqZBTiglxPQEOimcBR2Kmd3xTgnanEJSos", "dev_2_FshuK2.", "on", null], ["s1:hRb3E_uCxrk4RJErx_lnf0R-Dkc1-jrbPysQw9_g-Eor-HQWt248RaI3rrWJHhMl0xfRgQF0", "dev_cHmBfw6N.", "on", null]], "records": {"places": {"dev_2_FshuK2.": 1, "dev_cHmBfw6N.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:NDBVRPDlXm4A2BBMyCdCBtZuRy-Iimipwcfh2Pf05aWF9QozxA", "dev_eVY5XFg5.", "removed", null], ["s1:9X7pAyhbuCoVROp_1DshJimQTr73xHg2Acm8H9f-o1M3EFbTquk", "dev_BQ5QU36Y.", "on", null], ["s1:W2aUQIP2lWTT4n5Q9P3au3pxI0lxLYd9FfCz86sdtRRGBMeChpiFNwZK7ee1JsoAPTkdNKkF", "dev_nYOQ5fXR.", "on", null]], "records": {"places": {"dev_BQ5QU36Y.": 1, "dev_nYOQ5fXR.": 2}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -118,15 +118,15 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["s1:4axiR_TbKdsfir4Nllnhc5weBkHZOhZMEMvlr_oJmzAk6w4rYg", "dev_DzQrMOuw.", "removed", null], ["s1:QerOJuTozffwP7cSExqZBTiglxPQEOimcBR2Kmd3xTgnanEJSos", "dev_2_FshuK2.", "on", null], ["s1:hRb3E_uCxrk4RJErx_lnf0R-Dkc1-jrbPysQw9_g-Eor-HQWt248RaI3rrWJHhMl0xfRgQF0", "dev_cHmBfw6N.", "removed", "dev_xSedNJwkXNkd"], ["s1:hRb3E_uCxrk4RJErx_lnf0R-Dkc1-jrbPysQw9_g-Eor-HQWt248RaI3rrWJHhMl0xfRgQF0", "dev_xSedNJwk.", "on", null]], "records": {"places": {"dev_2_FshuK2.": 1, "dev_xSedNJwk.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["s1:4axiR_TbKdsfir4Nllnhc5weBkHZOhZMEMvlr_oJmzAk6w4rYg", "dev_DzQrMOuw.", "removed", null], ["s1:QerOJuTozffwP7cSExqZBTiglxPQEOimcBR2Kmd3xTgnanEJSos", "dev_2_FshuK2.", "on", null], ["s1:hRb3E_uCxrk4RJErx_lnf0R-Dkc1-jrbPysQw9_g-Eor-HQWt248RaI3rrWJHhMl0xfRgQF0", "dev_cHmBfw6N.", "removed", "dev_xSedNJwkXNkd"], ["s1:hRb3E_uCxrk4RJErx_lnf0R-Dkc1-jrbPysQw9_g-Eor-HQWt248RaI3rrWJHhMl0xfRgQF0", "dev_xSedNJwk.", "on", null]], "records": {"places": {"dev_2_FshuK2.": 1, "dev_xSedNJwk.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["s1:NDBVRPDlXm4A2BBMyCdCBtZuRy-Iimipwcfh2Pf05aWF9QozxA", "dev_eVY5XFg5.", "removed", null], ["s1:9X7pAyhbuCoVROp_1DshJimQTr73xHg2Acm8H9f-o1M3EFbTquk", "dev_BQ5QU36Y.", "on", null], ["s1:W2aUQIP2lWTT4n5Q9P3au3pxI0lxLYd9FfCz86sdtRRGBMeChpiFNwZK7ee1JsoAPTkdNKkF", "dev_nYOQ5fXR.", "removed", "dev_iHyYRiRHEVgy"], ["s1:W2aUQIP2lWTT4n5Q9P3au3pxI0lxLYd9FfCz86sdtRRGBMeChpiFNwZK7ee1JsoAPTkdNKkF", "dev_iHyYRiRH.", "on", null]], "records": {"places": {"dev_BQ5QU36Y.": 1, "dev_iHyYRiRH.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:NDBVRPDlXm4A2BBMyCdCBtZuRy-Iimipwcfh2Pf05aWF9QozxA", "dev_eVY5XFg5.", "removed", null], ["s1:9X7pAyhbuCoVROp_1DshJimQTr73xHg2Acm8H9f-o1M3EFbTquk", "dev_BQ5QU36Y.", "on", null], ["s1:W2aUQIP2lWTT4n5Q9P3au3pxI0lxLYd9FfCz86sdtRRGBMeChpiFNwZK7ee1JsoAPTkdNKkF", "dev_nYOQ5fXR.", "removed", "dev_iHyYRiRHEVgy"], ["s1:W2aUQIP2lWTT4n5Q9P3au3pxI0lxLYd9FfCz86sdtRRGBMeChpiFNwZK7ee1JsoAPTkdNKkF", "dev_iHyYRiRH.", "on", null]], "records": {"places": {"dev_BQ5QU36Y.": 1, "dev_iHyYRiRH.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-06 16:00:48.301  6753  7621 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-06 16:05:25.047  9337 10047 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-07 08:38:53.083  6743  7502 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-07 08:43:10.506  8946  9654 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 0 problems
