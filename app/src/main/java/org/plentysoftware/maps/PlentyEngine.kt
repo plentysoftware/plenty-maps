@@ -84,6 +84,22 @@ object PlentyEngine {
     }
 
     /**
+     * Runs [block] on the main thread with the engine up, without waiting for your saved places (the engine's own
+     * settings don't need them). Plenty's own screens (main thread) start the engine if it isn't up; background work
+     * never does: it needs the engine already up. Null if the engine isn't up (or [block] didn't get a turn).
+     */
+    fun <T> ifUp(context: Context, block: () -> T): T? {
+        val onMainThread = Looper.myLooper() == Looper.getMainLooper()
+        if (!ready() && !(onMainThread && start(context))) return null
+        return try {
+            if (onMainThread) block() else onMain(block)
+        } catch (e: Throwable) {
+            Log.w(TAG, "Couldn't reach the engine's settings", e)
+            null
+        }
+    }
+
+    /**
      * From a background thread, with the engine up: waits until your saved places have loaded (up to [seconds]).
      * False if the engine isn't up or they didn't load in time.
      */

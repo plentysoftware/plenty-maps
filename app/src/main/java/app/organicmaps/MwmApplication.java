@@ -166,6 +166,8 @@ public class MwmApplication extends Application implements Application.ActivityL
     return mOrganicMaps.init(() -> {
       ThemeSwitcher.INSTANCE.initialize(this);
       ThemeSwitcher.INSTANCE.restart(false);
+      // Plenty: engine settings that came in (settings file, Move, your other phone) while the engine was down
+      org.plentysoftware.maps.PlentyEngineSettings.applyWaiting(this);
       ProcessLifecycleOwner.get().getLifecycle().addObserver(mProcessLifecycleObserver);
       onComplete.run();
     });
