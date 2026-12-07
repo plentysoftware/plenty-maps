@@ -74,7 +74,7 @@ def to_map():
                 return
         if tries in (4, 8):
             # Back didn't get there (Android brings back the task that was last open, Settings say): start afresh
-            STACKS.append(shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity' | head -12"))
+            STACKS.append(shell("dumpsys activity activities | grep -E 'Hist #|topResumedActivity' | head -12") + "\n" + shell(WINDOW_FOCUS))
             shell(f"am force-stop {PKG}")
             start()
             time.sleep(8)
@@ -211,10 +211,29 @@ def old_look(where):
     return False
 
 
+WINDOW_FOCUS = "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2"
+TOP_ACTIVITY = "dumpsys activity activities | grep -m1 topResumedActivity"
+DISAGREED = []
+
+
 def top_package():
-    out = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2")
+    """What is in front: the window that has focus, checked against the activity manager when it isn't Plenty Maps.
+
+    On the test phone the window focus can stay on the launcher for the rest of a run while Plenty Maps is plainly
+    in front and answering taps (the screenshots show it). Android's own idea of the top activity is right then, so
+    when the two disagree and the activity manager says Plenty Maps, that wins; the disagreement is written in the
+    report once or twice (with the focus lines) so it can be followed up."""
+    out = shell(WINDOW_FOCUS)
     m = re.search(r"([a-zA-Z0-9_.]+)/([a-zA-Z0-9_.$]+)", out)
-    return (m.group(1), m.group(2)) if m else ("?", "?")
+    pkg, act = (m.group(1), m.group(2)) if m else ("?", "?")
+    if pkg != PKG:
+        top = shell(TOP_ACTIVITY)
+        t = re.search(r"ActivityRecord\{[0-9a-f]+ u\d+ ([a-zA-Z0-9_.]+)/([a-zA-Z0-9_.$]+)", top)
+        if t and t.group(1) == PKG:
+            if len(DISAGREED) < 3:
+                DISAGREED.append(f"window focus said {pkg}/{act}; the activity manager says {t.group(1)}/{t.group(2)}\n{out.strip()}")
+            return t.group(1), t.group(2)
+    return pkg, act
 
 
 def tap(n):
@@ -850,6 +869,12 @@ def main():
     say("```")
     for st in STACKS[:5]:
         say(st)
+        say("--")
+    say("```")
+    say("## Where the window focus and the activity manager disagreed")
+    say("```")
+    for d in DISAGREED:
+        say(d)
         say("--")
     say("```")
     say("## Activity manager (Plenty Maps)")

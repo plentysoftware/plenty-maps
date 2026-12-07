@@ -22,7 +22,7 @@ Offline maps on CoMaps with a Google Maps-like layout: search, directions, Explo
 ## Known issues
 
 - The map engine keeps most of its own settings (dark map, voice, text size) in its own native config, not in settings files.
-- "Couldn't get back to the map" was seen in 4 screen sizes in 0.20.0: watch the screens reports.
+- "Couldn't get back to the map" in the screens report (about 4 runs in 10, any size, back to 0.10.0) is the check losing track, not the app: the phone's window focus stays on the launcher while Plenty Maps is in front and answering taps. The check now asks the activity manager too, and the report lists each disagreement ("Where the window focus and the activity manager disagreed"). Watch the next full set: if it still says "Couldn't get back", read that section and the stacks.
 
 ## Click-test first
 
