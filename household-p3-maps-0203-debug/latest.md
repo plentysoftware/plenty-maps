@@ -1,9 +1,9 @@
 # household-p3-maps-0203-debug: success
 
-- commit: 9e7c222a368e8f9af7cce994df7bc6f7c237dd94
+- commit: 827d618145b2731284f6d062a252816acc9a9e95
 - ref: p3-maps-0203
-- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47971473871
-- time: 2026-12-08T03:00:40Z
+- run: https://github.com/plentysoftware/plenty-maps/actions/runs/47985772892
+- time: 2026-12-08T04:51:47Z
 
 ## Errors
 ```
@@ -42,7 +42,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -80,7 +80,7 @@ w: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/an
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796697877116.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796704512893.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-maps/plenty-maps/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -90,7 +90,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 9s
+BUILD SUCCESSFUL in 2m 40s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ## Plenty Connect app first
@@ -106,7 +106,7 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:gQ0RiV55eQPsxiw2lGQlt1oSD7xspSJfM0n8ISYJCSWQQ37cgQ", "dev_XQ2I5B_F.", "removed", null], ["s1:_vdno9Q2Fc6akdbtkb7VGRtNeSiqWo2BGw_xDvxg1SUudmni5bY", "dev__C4RJvWR.", "on", null], ["s1:nJ9OCYPqINhPwEAVhq-gEwRF9sWwYNAQiiAD5MojTxg_fPl8sxsIeCMmS7pzdcSZ8G7YV7BE", "dev_-N6be3Id.", "on", null]], "records": {"places": {"dev_-N6be3Id.": 2, "dev__C4RJvWR.": 1}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:OVdcmh5oPpG1zr-3h2tq738h4AO_yX--GSotz1zlNStrUHTX7g", "dev_kuLM44YD.", "removed", null], ["s1:OLHdfdOdJuV4AM5iIblQ0qu0P1Tq3sPP0lImEROtkc87fIYHkEg", "dev_Xo3goK6n.", "on", null], ["s1:nm6R9SLXsidrNGZB8FNsaOzYER2Qq3kPtCWaj-4Q1pypZOrNPqT_UdXtGqd0etzFU46ZPUt3", "dev_hMxOzjf_.", "on", null]], "records": {"places": {"dev_Xo3goK6n.": 1, "dev_hMxOzjf_.": 2}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -118,15 +118,15 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- uninstalled and installed again: {"devices": [["s1:gQ0RiV55eQPsxiw2lGQlt1oSD7xspSJfM0n8ISYJCSWQQ37cgQ", "dev_XQ2I5B_F.", "removed", null], ["s1:_vdno9Q2Fc6akdbtkb7VGRtNeSiqWo2BGw_xDvxg1SUudmni5bY", "dev__C4RJvWR.", "on", null], ["s1:nJ9OCYPqINhPwEAVhq-gEwRF9sWwYNAQiiAD5MojTxg_fPl8sxsIeCMmS7pzdcSZ8G7YV7BE", "dev_-N6be3Id.", "removed", "dev_zqJAgUZxny9e"], ["s1:nJ9OCYPqINhPwEAVhq-gEwRF9sWwYNAQiiAD5MojTxg_fPl8sxsIeCMmS7pzdcSZ8G7YV7BE", "dev_zqJAgUZx.", "on", null]], "records": {"places": {"dev__C4RJvWR.": 1, "dev_zqJAgUZx.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["s1:gQ0RiV55eQPsxiw2lGQlt1oSD7xspSJfM0n8ISYJCSWQQ37cgQ", "dev_XQ2I5B_F.", "removed", null], ["s1:_vdno9Q2Fc6akdbtkb7VGRtNeSiqWo2BGw_xDvxg1SUudmni5bY", "dev__C4RJvWR.", "on", null], ["s1:nJ9OCYPqINhPwEAVhq-gEwRF9sWwYNAQiiAD5MojTxg_fPl8sxsIeCMmS7pzdcSZ8G7YV7BE", "dev_-N6be3Id.", "removed", "dev_zqJAgUZxny9e"], ["s1:nJ9OCYPqINhPwEAVhq-gEwRF9sWwYNAQiiAD5MojTxg_fPl8sxsIeCMmS7pzdcSZ8G7YV7BE", "dev_zqJAgUZx.", "on", null]], "records": {"places": {"dev__C4RJvWR.": 1, "dev_zqJAgUZx.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["s1:OVdcmh5oPpG1zr-3h2tq738h4AO_yX--GSotz1zlNStrUHTX7g", "dev_kuLM44YD.", "removed", null], ["s1:OLHdfdOdJuV4AM5iIblQ0qu0P1Tq3sPP0lImEROtkc87fIYHkEg", "dev_Xo3goK6n.", "on", null], ["s1:nm6R9SLXsidrNGZB8FNsaOzYER2Qq3kPtCWaj-4Q1pypZOrNPqT_UdXtGqd0etzFU46ZPUt3", "dev_hMxOzjf_.", "removed", "dev_wPbUbWxv5VqA"], ["s1:nm6R9SLXsidrNGZB8FNsaOzYER2Qq3kPtCWaj-4Q1pypZOrNPqT_UdXtGqd0etzFU46ZPUt3", "dev_wPbUbWxv.", "on", null]], "records": {"places": {"dev_Xo3goK6n.": 1, "dev_wPbUbWxv.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:OVdcmh5oPpG1zr-3h2tq738h4AO_yX--GSotz1zlNStrUHTX7g", "dev_kuLM44YD.", "removed", null], ["s1:OLHdfdOdJuV4AM5iIblQ0qu0P1Tq3sPP0lImEROtkc87fIYHkEg", "dev_Xo3goK6n.", "on", null], ["s1:nm6R9SLXsidrNGZB8FNsaOzYER2Qq3kPtCWaj-4Q1pypZOrNPqT_UdXtGqd0etzFU46ZPUt3", "dev_hMxOzjf_.", "removed", "dev_wPbUbWxv5VqA"], ["s1:nm6R9SLXsidrNGZB8FNsaOzYER2Qq3kPtCWaj-4Q1pypZOrNPqT_UdXtGqd0etzFU46ZPUt3", "dev_wPbUbWxv.", "on", null]], "records": {"places": {"dev_Xo3goK6n.": 1, "dev_wPbUbWxv.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-08 02:52:09.076  6787  7549 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-08 02:56:50.079  9269  9991 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-08 04:43:09.499  6861  7731 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-08 04:47:50.842  9431 10141 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 0 problems
