@@ -52,6 +52,9 @@ object PlentyMapsSync {
     /** Your places and lists that your other phone sends (its records on the server), as they were last in step. */
     private const val OTHERS = "own_others"
     private const val OTHER_LISTS = "own_other_lists"
+    /** What [OTHERS] and [OTHER_LISTS] held when this phone left the server, until the first sync after joining again has pulled. */
+    private const val FORMER = "own_others_before_leaving"
+    private const val FORMER_LISTS = "own_other_lists_before_leaving"
     private const val PULL = "maps_places_v07"
     private const val OLD_SUFFIX = " · Household"
     private val running = AtomicBoolean(false)
@@ -259,6 +262,7 @@ object PlentyMapsSync {
                         sendMirrorChanges(app, client)
                         sendOtherChanges(app, client)
                         pull(app, client)
+                        clearFormer(app)
                     }
                     Connect.setLastSync(app, System.currentTimeMillis())
                 }
@@ -405,8 +409,10 @@ object PlentyMapsSync {
             BookmarkManager.INSTANCE.categories.filter { it.name !in mirrorNames && !isLocal(app, it.name) }.map { it.name to readList(it.id) }
         } ?: return
         // Your other phone's places here are that phone's records: one copy each on the server, never two
-        val others = others(app).values
-        val otherListNames = otherLists(app).values.toSet()
+        // (and, right after joining again, the ones it had before leaving: they are still here and still that phone's,
+        // and the pull that says so comes after this push)
+        val others = others(app).values + formerOthers(app)
+        val otherListNames = otherLists(app).values.toSet() + formerOtherLists(app)
         fun theirs(list: String, p: Saved) = others.any { it.list == list && it.place.name == p.name && it.place.near(p.lat, p.lon) }
         val own = lists.map { (list, places) -> list to places.filterNot { theirs(list, it) } }
         val records = LinkedHashMap<String, JsonObject>()
@@ -447,9 +453,11 @@ object PlentyMapsSync {
      */
     class Other(val list: String, val listId: String, val place: Place)
 
-    private fun others(c: Context): MutableMap<String, Other> {
+    private fun others(c: Context): MutableMap<String, Other> = others(c, OTHERS)
+
+    private fun others(c: Context, key: String): MutableMap<String, Other> {
         val o = try {
-            JSONObject(prefs(c).getString(OTHERS, "{}")!!)
+            JSONObject(prefs(c).getString(key, "{}")!!)
         } catch (_: Exception) {
             JSONObject()
         }
@@ -471,9 +479,21 @@ object PlentyMapsSync {
         prefs(c).edit().putString(OTHERS, o.toString()).apply()
     }
 
-    private fun otherLists(c: Context): MutableMap<String, String> {
+    private fun formerOthers(c: Context): List<Other> = others(c, FORMER).values.toList()
+
+    private fun formerOtherLists(c: Context): Set<String> = otherLists(c, FORMER_LISTS).values.toSet()
+
+    /** The first sync after joining again has pulled: your other phones' places are known again, so what was kept from before leaving can go. */
+    private fun clearFormer(c: Context) {
+        val p = prefs(c)
+        if (p.contains(FORMER) || p.contains(FORMER_LISTS)) p.edit().remove(FORMER).remove(FORMER_LISTS).apply()
+    }
+
+    private fun otherLists(c: Context): MutableMap<String, String> = otherLists(c, OTHER_LISTS)
+
+    private fun otherLists(c: Context, key: String): MutableMap<String, String> {
         val o = try {
-            JSONObject(prefs(c).getString(OTHER_LISTS, "{}")!!)
+            JSONObject(prefs(c).getString(key, "{}")!!)
         } catch (_: Exception) {
             JSONObject()
         }
@@ -914,7 +934,13 @@ object PlentyMapsSync {
     fun forget(context: Context) {
         val app = context.applicationContext
         val names = mirrors(app).values.map { it.name }.toSet() + prefs(app).getStringSet(FORGET, emptySet())!!
-        prefs(app).edit().remove(MIRRORS).remove(OTHERS).remove(OTHER_LISTS).putStringSet(FORGET, names).commit()
+        // Your other phones' places stay on this phone (as yours) and are still on the server as that phone's. Joining
+        // again must not send them as this phone's own before the pull has shown they are that phone's: keep what
+        // they were until it has. (Leaving twice keeps the first.)
+        val p = prefs(app)
+        val former = p.getString(OTHERS, null)?.takeIf { it != "{}" } ?: p.getString(FORMER, null)
+        val formerLists = p.getString(OTHER_LISTS, null)?.takeIf { it != "{}" } ?: p.getString(FORMER_LISTS, null)
+        p.edit().remove(MIRRORS).remove(OTHERS).remove(OTHER_LISTS).putString(FORMER, former).putString(FORMER_LISTS, formerLists).putStringSet(FORGET, names).commit()
         lists(app).edit().putString(SHARES, "{}").apply()
         ConnectPull(app, Connect.client(app), PULL).reset()
         forgetPending(app)
