@@ -17,6 +17,10 @@ Offline maps on CoMaps with a Google Maps-like layout: search, directions, Explo
 
 0.20.1: the server's reason for places and lists it didn't keep; `backup_location` phoneOnly; six screens variants; shared code 807f0c0.
 
+## Work in progress (branch `p3-maps-0203`, for the next release)
+
+- Leave and join again no longer doubles a place: your other phone's places stay on this phone as yours, and the first sync after joining again sent them as this phone's own before the pull showed they were that phone's. They are now remembered (`own_others_before_leaving`) until that first pull is done. To check: `household-p3-maps-0203-debug` and `-release` ("Leave and join again": this device 2 places, total 3).
+
 ## Held (waiting for Declan's go)
 
 - Nothing.
