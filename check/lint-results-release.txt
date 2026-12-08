@@ -1,6 +1,6 @@
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:917: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
-        prefs(app).edit().remove(MIRRORS).remove(OTHERS).remove(OTHER_LISTS).putStringSet(FORGET, names).commit()
-                                                                                                         ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:943: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        p.edit().remove(MIRRORS).remove(OTHERS).remove(OTHER_LISTS).putString(FORMER, former).putString(FORMER_LISTS, formerLists).putStringSet(FORGET, names).commit()
+                                                                                                                                                               ~~~~~~~~
 
    Explanation for issues of type "ApplySharedPref":
    Consider using apply() instead of commit on shared preferences. Whereas
@@ -1746,28 +1746,31 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsPhoneSync.kt:388: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         p.edit().remove(id).apply()
         ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:101: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:104: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
             p.edit().remove(SHARES).remove(LOCAL).remove(OLD_SHARED).apply()
             ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:143: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:146: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         lists(c).edit().putString(SHARES, JSONObject(s as Map<*, *>).toString()).putStringSet(LOCAL, l).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:189: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:192: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs(c).edit().putString(MIRRORS, o.toString()).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:382: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:386: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         p.edit().apply { p.all.keys.filter { it.startsWith("rec.") }.forEach { remove(it) } }.putBoolean("migrated_v07", true).apply()
         ~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:471: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:479: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs(c).edit().putString(OTHERS, o.toString()).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:484: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:489: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if (p.contains(FORMER) || p.contains(FORMER_LISTS)) p.edit().remove(FORMER).remove(FORMER_LISTS).apply()
+                                                            ~~~~~~~~
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:504: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         prefs(c).edit().putString(OTHER_LISTS, JSONObject(all as Map<*, *>).toString()).apply()
         ~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:918: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:944: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         lists(app).edit().putString(SHARES, "{}").apply()
         ~~~~~~~~~~~~~~~~~
-/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:932: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyMapsSync.kt:958: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
         if (gone == true) prefs(app).edit().remove(FORGET).apply()
                           ~~~~~~~~~~~~~~~~~
 /home/runner/work/plenty-maps/plenty-maps/app/src/main/java/org/plentysoftware/maps/PlentyPlaces.kt:52: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
@@ -1979,4 +1982,4 @@ distributionUrl=https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
    the left bitmask. Therefore, you can use gravity="start" rather than
    gravity="left|start".)
 
-1 error, 494 warnings
+1 error, 495 warnings
