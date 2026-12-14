@@ -14,12 +14,10 @@ None found.
 - first install: tapped “I agree, carry on”
 - first install: tapped “Yes, use Plenty Connect”
 - first install: tapped “Download”
-- first install: tapped “Download”
-- first install: tapped “OK”
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:foi8tyPo5Z56xGU0lr4AJaqsUZLmCvgSH2QCXwpQo4cP_0VcWw", "dev_3Cd6YVQr.", "removed", null], ["s1:UuO5Fw1Er4Gf46v790G_hk3ZHKHb7Xe6k8mV4XzH6XL5rTlzuwY", "dev_-LYVO1GN.", "on", null], ["s1:zGn4UqmdG9YEUAgBHq4t3p3VXJt92YGnv05HGM6Z3ydVAIi7-xnEdrV9q1bwHWUCzj7jaeeR", "dev_aWd1cIbe.", "on", null]], "records": {"places": {"dev_-LYVO1GN.": 1, "dev_aWd1cIbe.": 2}, "tracks": {}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:4MjnCm8B6xEzAQulW7MacHcNtSDR-SGH4fJxTS89bLe0wmmtYw", "dev_CxJ7JxfH.", "removed", null], ["s1:qI1PlldCi16cLsJQHKJTLSTHGaGnfyzO1jtL5YtxY6tHuY2rR98", "dev_xLSTtyBo.", "on", null], ["s1:BnBmBIDYYwuuZ5w0iVMfMKZuKU_i-zQjeAKjWn0UMBirWsnmu7eNJszEoZrqlxN5dgcerfC6", "dev_ks52Xr8R.", "on", null]], "records": {"places": {"dev_ks52Xr8R.": 2, "dev_xLSTtyBo.": 1}, "tracks": {}}}
 
 ## Joined: the screens
 
@@ -31,17 +29,15 @@ None found.
 - reinstalled: tapped “I agree, carry on”
 - reinstalled: tapped “Yes, use Plenty Connect”
 - reinstalled: tapped “Download”
-- reinstalled: tapped “Download”
-- reinstalled: tapped “OK”
-- uninstalled and installed again: {"devices": [["s1:foi8tyPo5Z56xGU0lr4AJaqsUZLmCvgSH2QCXwpQo4cP_0VcWw", "dev_3Cd6YVQr.", "removed", null], ["s1:UuO5Fw1Er4Gf46v790G_hk3ZHKHb7Xe6k8mV4XzH6XL5rTlzuwY", "dev_-LYVO1GN.", "on", null], ["s1:zGn4UqmdG9YEUAgBHq4t3p3VXJt92YGnv05HGM6Z3ydVAIi7-xnEdrV9q1bwHWUCzj7jaeeR", "dev_aWd1cIbe.", "removed", "dev_cTCwaO83iNCu"], ["s1:zGn4UqmdG9YEUAgBHq4t3p3VXJt92YGnv05HGM6Z3ydVAIi7-xnEdrV9q1bwHWUCzj7jaeeR", "dev_cTCwaO83.", "on", null]], "records": {"places": {"dev_-LYVO1GN.": 1, "dev_cTCwaO83.": 2}, "tracks": {}}}
-- left and joined again: {"devices": [["s1:foi8tyPo5Z56xGU0lr4AJaqsUZLmCvgSH2QCXwpQo4cP_0VcWw", "dev_3Cd6YVQr.", "removed", null], ["s1:UuO5Fw1Er4Gf46v790G_hk3ZHKHb7Xe6k8mV4XzH6XL5rTlzuwY", "dev_-LYVO1GN.", "on", null], ["s1:zGn4UqmdG9YEUAgBHq4t3p3VXJt92YGnv05HGM6Z3ydVAIi7-xnEdrV9q1bwHWUCzj7jaeeR", "dev_aWd1cIbe.", "removed", "dev_cTCwaO83iNCu"], ["s1:zGn4UqmdG9YEUAgBHq4t3p3VXJt92YGnv05HGM6Z3ydVAIi7-xnEdrV9q1bwHWUCzj7jaeeR", "dev_cTCwaO83.", "on", null]], "records": {"places": {"dev_-LYVO1GN.": 1, "dev_cTCwaO83.": 2}, "tracks": {}}}
+- uninstalled and installed again: {"devices": [["s1:4MjnCm8B6xEzAQulW7MacHcNtSDR-SGH4fJxTS89bLe0wmmtYw", "dev_CxJ7JxfH.", "removed", null], ["s1:qI1PlldCi16cLsJQHKJTLSTHGaGnfyzO1jtL5YtxY6tHuY2rR98", "dev_xLSTtyBo.", "on", null], ["s1:BnBmBIDYYwuuZ5w0iVMfMKZuKU_i-zQjeAKjWn0UMBirWsnmu7eNJszEoZrqlxN5dgcerfC6", "dev_ks52Xr8R.", "removed", "dev_x_GOq8kTRX3b"], ["s1:BnBmBIDYYwuuZ5w0iVMfMKZuKU_i-zQjeAKjWn0UMBirWsnmu7eNJszEoZrqlxN5dgcerfC6", "dev_x_GOq8kT.", "on", null]], "records": {"places": {"dev_xLSTtyBo.": 1, "dev_x_GOq8kT.": 2}, "tracks": {}}}
+- left and joined again: {"devices": [["s1:4MjnCm8B6xEzAQulW7MacHcNtSDR-SGH4fJxTS89bLe0wmmtYw", "dev_CxJ7JxfH.", "removed", null], ["s1:qI1PlldCi16cLsJQHKJTLSTHGaGnfyzO1jtL5YtxY6tHuY2rR98", "dev_xLSTtyBo.", "on", null], ["s1:BnBmBIDYYwuuZ5w0iVMfMKZuKU_i-zQjeAKjWn0UMBirWsnmu7eNJszEoZrqlxN5dgcerfC6", "dev_ks52Xr8R.", "removed", "dev_x_GOq8kTRX3b"], ["s1:BnBmBIDYYwuuZ5w0iVMfMKZuKU_i-zQjeAKjWn0UMBirWsnmu7eNJszEoZrqlxN5dgcerfC6", "dev_x_GOq8kT.", "on", null]], "records": {"places": {"dev_xLSTtyBo.": 1, "dev_x_GOq8kT.": 2}, "tracks": {}}}
 
 ## Plenty's log (sync, restore, the engine)
 
 ```
 --------- beginning of main
-12-08 08:41:21.619  7000  7779 I PlentyMapsSync: Your own places back: 1, couldn't: 0
-12-08 08:47:07.486 10119 10831 I PlentyMapsSync: Your own places back: 2, couldn't: 0
+12-13 23:57:21.296  6845  7615 I PlentyMapsSync: Your own places back: 1, couldn't: 0
+12-14 00:01:49.920  9115  9871 I PlentyMapsSync: Your own places back: 2, couldn't: 0
 
 ```
 # The test household
@@ -61,5 +57,5 @@ None found.
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.3 on port 8787, data in /tmp/household-SvSDBo
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-U8LUDV
 ```
