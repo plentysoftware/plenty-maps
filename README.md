@@ -368,7 +368,7 @@ Everything stays on your phone. See [PRIVACY.md](PRIVACY.md).
 
 ## Part of Plenty Apps
 
-<img src="https://apps.plentysoftware.org/brand/plenty-apps-icon.svg" width="56" align="left" alt="Plenty Apps logo">
+<img src="https://plentysoftware.org/apps/brand/plenty-apps-icon.svg" width="56" align="left" alt="Plenty Apps logo">
 
 **[Plenty Apps](https://apps.plentysoftware.org/)** is a family of free, open-source, local-first Android apps. Private by design, open for
 anyone to check, and built to keep working for years without anyone's cloud.
@@ -376,26 +376,26 @@ anyone to check, and built to keep working for years without anyone's cloud.
 
 | | App | |
 |---|---|---|
-| <img src="https://apps.plentysoftware.org/brand/icons/talk.svg" width="40" alt=""> | [**Plenty Talk**](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. |
-| <img src="https://apps.plentysoftware.org/brand/icons/phone.svg" width="40" alt=""> | [**Plenty Phone**](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. |
-| <img src="https://apps.plentysoftware.org/brand/icons/messages.svg" width="40" alt=""> | [**Plenty Messages**](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. |
-| <img src="https://apps.plentysoftware.org/brand/icons/contacts.svg" width="40" alt=""> | [**Plenty Contacts**](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. |
-| <img src="https://apps.plentysoftware.org/brand/icons/calendar.svg" width="40" alt=""> | [**Plenty Calendar**](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. |
-| <img src="https://apps.plentysoftware.org/brand/icons/notes.svg" width="40" alt=""> | [**Plenty Notes**](https://apps.plentysoftware.org/notes/) | Notes that are just files. |
-| <img src="https://apps.plentysoftware.org/brand/icons/to-do.svg" width="40" alt=""> | [**Plenty To Do**](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. |
-| <img src="https://apps.plentysoftware.org/brand/icons/clock.svg" width="40" alt=""> | [**Plenty Clock**](https://apps.plentysoftware.org/clock/) | Wake up on time, with no tracking. |
-| <img src="https://apps.plentysoftware.org/brand/icons/calculator.svg" width="40" alt=""> | [**Plenty Calculator**](https://apps.plentysoftware.org/calculator/) | Sums, simply. |
-| <img src="https://apps.plentysoftware.org/brand/icons/voice-recorder.svg" width="40" alt=""> | [**Plenty Voice Recorder**](https://apps.plentysoftware.org/voice-recorder/) | Say it once, keep it. |
-| <img src="https://apps.plentysoftware.org/brand/icons/wallet.svg" width="40" alt=""> | [**Plenty Wallet**](https://apps.plentysoftware.org/wallet/) | Every card, one wallet. |
-| <img src="https://apps.plentysoftware.org/brand/icons/music.svg" width="40" alt=""> | [**Plenty Music**](https://apps.plentysoftware.org/music/) | Your music, your server. |
-| <img src="https://apps.plentysoftware.org/brand/icons/recipes.svg" width="40" alt=""> | [**Plenty Recipes**](https://apps.plentysoftware.org/recipes/) | What's for dinner, sorted. |
-| <img src="https://apps.plentysoftware.org/brand/icons/files.svg" width="40" alt=""> | [**Plenty Files**](https://apps.plentysoftware.org/files/) | All your files, in one place. |
-| <img src="https://apps.plentysoftware.org/brand/icons/weather.svg" width="40" alt=""> | [**Plenty Weather**](https://apps.plentysoftware.org/weather/) | Plenty of weather, nothing else. |
-| <img src="https://apps.plentysoftware.org/brand/icons/warranty.svg" width="40" alt=""> | [**Plenty Warranty**](https://apps.plentysoftware.org/warranty/) | Keep the receipt. Plenty does. |
-| <img src="https://apps.plentysoftware.org/brand/icons/gallery.svg" width="40" alt=""> | [**Plenty Gallery**](https://apps.plentysoftware.org/gallery/) | Plenty of memories, all yours. |
-| <img src="https://apps.plentysoftware.org/brand/icons/mail.svg" width="40" alt=""> | [**Plenty Mail**](https://apps.plentysoftware.org/mail/) | Plenty of mail, sealed and sent. |
-| <img src="https://apps.plentysoftware.org/brand/icons/plants.svg" width="40" alt=""> | [**Plenty Plants**](https://apps.plentysoftware.org/plants/) | Know your plants. Keep them happy. |
-| <img src="https://apps.plentysoftware.org/brand/icons/connect.svg" width="40" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). |
+| <img src="https://plentysoftware.org/apps/brand/icons/talk.svg" width="40" alt=""> | [**Plenty Talk**](https://apps.plentysoftware.org/talk/) | Calls, texts and contacts in one app. |
+| <img src="https://plentysoftware.org/apps/brand/icons/phone.svg" width="40" alt=""> | [**Plenty Phone**](https://apps.plentysoftware.org/phone/) | Your calls and contacts, simply. |
+| <img src="https://plentysoftware.org/apps/brand/icons/messages.svg" width="40" alt=""> | [**Plenty Messages**](https://apps.plentysoftware.org/messages/) | Texts and picture messages, kept private. |
+| <img src="https://plentysoftware.org/apps/brand/icons/contacts.svg" width="40" alt=""> | [**Plenty Contacts**](https://apps.plentysoftware.org/contacts/) | Everyone you know, in one place. |
+| <img src="https://plentysoftware.org/apps/brand/icons/calendar.svg" width="40" alt=""> | [**Plenty Calendar**](https://apps.plentysoftware.org/calendar/) | All your calendars, in one place. |
+| <img src="https://plentysoftware.org/apps/brand/icons/notes.svg" width="40" alt=""> | [**Plenty Notes**](https://apps.plentysoftware.org/notes/) | Notes that are just files. |
+| <img src="https://plentysoftware.org/apps/brand/icons/to-do.svg" width="40" alt=""> | [**Plenty To Do**](https://apps.plentysoftware.org/to-do/) | To-do lists that stay on your phone. |
+| <img src="https://plentysoftware.org/apps/brand/icons/clock.svg" width="40" alt=""> | [**Plenty Clock**](https://apps.plentysoftware.org/clock/) | Wake up on time, with no tracking. |
+| <img src="https://plentysoftware.org/apps/brand/icons/calculator.svg" width="40" alt=""> | [**Plenty Calculator**](https://apps.plentysoftware.org/calculator/) | Sums, simply. |
+| <img src="https://plentysoftware.org/apps/brand/icons/voice-recorder.svg" width="40" alt=""> | [**Plenty Voice Recorder**](https://apps.plentysoftware.org/voice-recorder/) | Say it once, keep it. |
+| <img src="https://plentysoftware.org/apps/brand/icons/wallet.svg" width="40" alt=""> | [**Plenty Wallet**](https://apps.plentysoftware.org/wallet/) | Every card, one wallet. |
+| <img src="https://plentysoftware.org/apps/brand/icons/music.svg" width="40" alt=""> | [**Plenty Music**](https://apps.plentysoftware.org/music/) | Your music, your server. |
+| <img src="https://plentysoftware.org/apps/brand/icons/recipes.svg" width="40" alt=""> | [**Plenty Recipes**](https://apps.plentysoftware.org/recipes/) | What's for dinner, sorted. |
+| <img src="https://plentysoftware.org/apps/brand/icons/files.svg" width="40" alt=""> | [**Plenty Files**](https://apps.plentysoftware.org/files/) | All your files, in one place. |
+| <img src="https://plentysoftware.org/apps/brand/icons/weather.svg" width="40" alt=""> | [**Plenty Weather**](https://apps.plentysoftware.org/weather/) | Plenty of weather, nothing else. |
+| <img src="https://plentysoftware.org/apps/brand/icons/warranty.svg" width="40" alt=""> | [**Plenty Warranty**](https://apps.plentysoftware.org/warranty/) | Keep the receipt. Plenty does. |
+| <img src="https://plentysoftware.org/apps/brand/icons/gallery.svg" width="40" alt=""> | [**Plenty Gallery**](https://apps.plentysoftware.org/gallery/) | Plenty of memories, all yours. |
+| <img src="https://plentysoftware.org/apps/brand/icons/mail.svg" width="40" alt=""> | [**Plenty Mail**](https://apps.plentysoftware.org/mail/) | Plenty of mail, sealed and sent. |
+| <img src="https://plentysoftware.org/apps/brand/icons/plants.svg" width="40" alt=""> | [**Plenty Plants**](https://apps.plentysoftware.org/plants/) | Know your plants. Keep them happy. |
+| <img src="https://plentysoftware.org/apps/brand/icons/connect.svg" width="40" alt=""> | [**Plenty Connect**](https://apps.plentysoftware.org/connect/) | The household server they can all sync with (optional). |
 
 All built on [plenty-apps](https://github.com/plentysoftware/plenty-apps), the shared code that gives them one look, the same settings and
 Plenty Connect sync.
